@@ -1,0 +1,15 @@
+BeatWeave 是专为小说家、编剧和故事讲述者打造的终极离线创意写作工作室。
+
+核心功能：
+- 无限 2D 画布 Corkboard：在空间中自由排列场景、节拍和情节。
+- 弹簧力学驱动的角色关系网。
+- 15/30/45 分钟专注字数冲刺定时器。
+- Glance 桌面小部件与应用快捷方式。
+- 离线 Markdown、Fountain、CSV 和 JSON 导出。
+
+Pro 功能：
+- Gemini 2.5 Flash 连续性审核与图片 OCR。
+- PDF 故事大纲与 Scrivener OPML+Fountain ZIP 归档。
+- 多书库与可选的 Firestore 云同步。
+
+无广告，100% 离线优先注重隐私。

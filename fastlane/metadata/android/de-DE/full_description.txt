@@ -1,0 +1,15 @@
+BeatWeave ist das ultimative Offline-Kreativschreibstudio für Romanciers und Drehbuchautoren.
+
+Hauptmerkmale:
+- Unendliches 2D-Canvas-Pinnbrett: Ordnen Sie Szenen und Beats räumlich an.
+- Federgesteuertes Figurennetz.
+- Schreibsprint-Timer (15, 30, 45 Min.).
+- Glance-Startbildschirm-Widget & App-Verknüpfungen.
+- Markdown-, Fountain-, CSV- und JSON-Exporte.
+
+Pro-Funktionen:
+- Gemini 2.5 Flash Kontinuitätsprüfer & Foto-OCR.
+- PDF-Treatment & Scrivener OPML+Fountain ZIPs.
+- Multi-Buch-Tresor & optionale Firestore-Cloud-Sync.
+
+Keine Werbung, 100% offline-erste Privatsphäre.

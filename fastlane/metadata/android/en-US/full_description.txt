@@ -1,0 +1,15 @@
+BeatWeave is the ultimate offline creative writing studio for novelists, screenwriters, and storytellers.
+
+Key Features:
+- Infinite 2D Compose Canvas Corkboard: Arrange scenes, beats, and plot threads spatially.
+- Spring-Directed Character Relationship Web: Visualize alliances, conflicts, and tensions.
+- Word-Sprint Streak Timer: 15, 30, and 45-minute focused writing sprints.
+- Glance Home Screen Widget & App Shortcuts.
+- Offline Markdown, Fountain, CSV, and JSON exports.
+
+Pro Features:
+- Gemini 2.5 Flash Continuity Auditor & photo OCR.
+- PDF Treatment & Scrivener OPML+Fountain ZIP archives.
+- Multi-book vault & optional Google Sign-In Firestore cloud sync.
+
+Zero ads, 100% offline-first privacy.

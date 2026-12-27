@@ -1,0 +1,15 @@
+BeatWeave, roman yazarları, senaristler ve hikaye anlatıcıları için nihai çevrimdışı yaratıcı yazarlık stüdyosudur.
+
+Temel Özellikler:
+- Sınırsız 2D Canvas Mantar Pano: Sahne, vuruş ve plot ipliklerini mekansal olarak düzenleyin.
+- Yay güdümlü Karakter İlişki Ağı.
+- 15, 30 ve 45 dakikalık odaklanmış kelime sprinti zamanlayıcısı.
+- Glance Ana Ekran Widget'ı ve Uygulama Kısayolları.
+- Çevrimdışı Markdown, Fountain, CSV ve JSON dışa aktarımları.
+
+Pro Özellikler:
+- Gemini 2.5 Flash Süreklilik Denetçisi ve foto OCR.
+- PDF Tedavi Belgesi & Scrivener OPML+Fountain ZIP arşivleri.
+- Çoklu kitap kasası ve isteğe bağlı Firestore bulut senkronizasyonu.
+
+Reklam yok, %100 çevrimdışı öncelikli gizlilik.

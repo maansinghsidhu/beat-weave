@@ -1,0 +1,15 @@
+BeatWeave es el estudio definitivo de escritura creativa sin conexión para novelistas, guionistas y narradores.
+
+Características principales:
+- Tablero de corcho infinito 2D en Compose: organiza escenas y tramas espacialmente.
+- Red de relaciones de personajes dirigida por resortes.
+- Temporizador de sprints de escritura de 15, 30 y 45 minutos.
+- Widget de pantalla de inicio Glance y accesos directos.
+- Exportaciones en Markdown, Fountain, CSV y JSON.
+
+Funciones Pro:
+- Auditor de continuidad Gemini 2.5 Flash y OCR de fotos.
+- Tratamiento en PDF y archivos ZIP de Scrivener OPML+Fountain.
+- Bóveda de múltiples libros y sincronización opcional con Firestore.
+
+Sin anuncios, 100% privado y sin conexión.

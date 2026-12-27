@@ -1,0 +1,15 @@
+BeatWeave est le studio d'écriture créative hors ligne ultime pour les romanciers et scénaristes.
+
+Caractéristiques clés :
+- Tableau de liège infini 2D : organisez scènes et intrigues spatialement.
+- Web de relations de personnages.
+- Minuteur de sprint d'écriture de 15, 30 et 45 minutes.
+- Widget Glance et raccourcis d'application.
+- Exportations Markdown, Fountain, CSV et JSON.
+
+Fonctionnalités Pro :
+- Auditeur de continuité Gemini 2.5 Flash et OCR photo.
+- Traitement PDF et archives ZIP Scrivener OPML+Fountain.
+- Coffre multi-livres et sync cloud facultative.
+
+Zéro publicité, confidentialité 100% hors ligne.
