@@ -94,8 +94,12 @@ class BeatWeaveUiTest {
             composeRule.onAllNodesWithTag("vault_audit_score").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("vault_audit_score").performScrollTo().assertIsDisplayed()
+        composeRule.mainClock.advanceTimeBy(4_500)
 
         composeRule.onNodeWithTag("vault_upgrade_pro_button").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("paywall_plan_yearly").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("paywall_sheet").assertIsDisplayed()
         composeRule.onNodeWithTag("paywall_plan_yearly").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("paywall_plan_monthly").performScrollTo().assertIsDisplayed()

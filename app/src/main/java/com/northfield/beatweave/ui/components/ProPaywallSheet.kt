@@ -28,8 +28,10 @@ fun ProPaywallSheet(
     onRestorePurchases: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = sheetState,
         modifier = Modifier.testTag("paywall_sheet"),
     ) {
         Column(
