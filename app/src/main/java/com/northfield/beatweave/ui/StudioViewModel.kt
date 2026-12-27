@@ -2,9 +2,11 @@ package com.northfield.beatweave.ui
 
 import android.app.Activity
 import android.graphics.Bitmap
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.northfield.beatweave.R
 import com.northfield.beatweave.data.BeatWeaveRepository
 import com.northfield.beatweave.data.billing.BillingUiState
 import com.northfield.beatweave.data.export.AndroidDocumentExporter
@@ -18,9 +20,6 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.UUID
-
-import androidx.annotation.StringRes
-import com.northfield.beatweave.R
 
 enum class StudioLens(@StringRes val labelRes: Int) {
     CORKBOARD(R.string.lens_corkboard),
