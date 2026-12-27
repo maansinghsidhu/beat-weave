@@ -1,0 +1,28 @@
+appId: com.northfield.beatweave
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "top_novel_title"
+- assertVisible: "The Brass Cartridge"
+- takeScreenshot: "01_corkboard_cold_start"
+- tapOn:
+    id: "corkboard_add_beat_button"
+- assertVisible:
+    id: "beat_title_input"
+- tapOn:
+    id: "beat_title_input"
+- inputText: "Harbor Signal Flare"
+- hideKeyboard
+- tapOn:
+    id: "beat_save_button"
+- tapOn:
+    id: "corkboard_toggle_list_mode"
+- assertVisible:
+    id: "corkboard_list_view"
+- scrollUntilVisible:
+    element:
+      text: "Harbor Signal Flare"
+    direction: DOWN
+- assertVisible: "Harbor Signal Flare"
+- takeScreenshot: "01_corkboard_list_new_beat"

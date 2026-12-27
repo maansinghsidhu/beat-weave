@@ -10,8 +10,11 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.beatweave.data.billing.BillingPlanUi
 import com.northfield.beatweave.data.billing.BillingUiState
@@ -19,7 +22,7 @@ import com.northfield.beatweave.data.billing.PurchaseStatus
 import com.northfield.beatweave.domain.AppTier
 import com.northfield.beatweave.ui.theme.TabularMetricStyle
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ProPaywallSheet(
     billingState: BillingUiState,
@@ -32,7 +35,9 @@ fun ProPaywallSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        modifier = Modifier.testTag("paywall_sheet"),
+        modifier = Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("paywall_sheet"),
     ) {
         Column(
             modifier = Modifier

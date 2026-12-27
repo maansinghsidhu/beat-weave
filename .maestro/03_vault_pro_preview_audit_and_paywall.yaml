@@ -1,0 +1,36 @@
+appId: com.northfield.beatweave
+---
+- launchApp
+- assertVisible:
+    id: "lens_studio_vault"
+- tapOn:
+    id: "lens_studio_vault"
+- scrollUntilVisible:
+    element:
+      id: "vault_pro_preview_switch"
+    direction: DOWN
+- tapOn:
+    id: "vault_pro_preview_switch"
+- assertVisible: "PRO STUDIO"
+- scrollUntilVisible:
+    element:
+      id: "vault_run_audit_button"
+    direction: UP
+- tapOn:
+    id: "vault_run_audit_button"
+- assertVisible:
+    id: "vault_audit_score"
+- takeScreenshot: "03_pro_continuity_audit"
+- scrollUntilVisible:
+    element:
+      id: "vault_upgrade_pro_button"
+    direction: DOWN
+- tapOn:
+    id: "vault_upgrade_pro_button"
+- assertVisible:
+    id: "paywall_plan_yearly"
+- assertVisible:
+    id: "paywall_plan_monthly"
+- assertVisible:
+    id: "paywall_plan_lifetime"
+- takeScreenshot: "03_pro_paywall_sheet"
