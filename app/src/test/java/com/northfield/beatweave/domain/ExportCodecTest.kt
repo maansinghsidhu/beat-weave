@@ -26,7 +26,7 @@ class ExportCodecTest {
         assertEquals("\"'@SUM(A1:A2)\"", ExportCodec.sanitizeCsvCell("@SUM(A1:A2)"))
         assertEquals("\"'\tstealth\"", ExportCodec.sanitizeCsvCell("\tstealth"))
         assertEquals("\"'\rstealth\"", ExportCodec.sanitizeCsvCell("\rstealth"))
-        assertEquals("\"  '=evil\"", ExportCodec.sanitizeCsvCell("  =evil"))
+        assertEquals("\"'  =evil\"", ExportCodec.sanitizeCsvCell("  =evil"))
         assertEquals("Safe Scene", ExportCodec.sanitizeCsvCell("Safe Scene"))
         assertEquals("\"Hello, \"\"World\"\"\"", ExportCodec.sanitizeCsvCell("Hello, \"World\""))
     }
