@@ -1,0 +1,15 @@
+BeatWeave è lo studio di scrittura creativa offline definitivo per romanzieri e sceneggiatori.
+
+Caratteristiche principali:
+- Bacheca Canvas 2D infinita: organizza scene e trame spazialmente.
+- Rete di relazioni dei personaggi guidata da molle.
+- Timer per sprint di scrittura da 15, 30 e 45 minuti.
+- Widget Glance per schermata iniziale e collegamenti.
+- Esportazioni in Markdown, Fountain, CSV e JSON.
+
+Funzioni Pro:
+- Revisore di continuità Gemini 2.5 Flash e OCR foto.
+- Treatment in PDF e archivi ZIP Scrivener OPML+Fountain.
+- caveau multi-libro e sincronizzazione cloud opzionale.
+
+Senza pubblicità, privacy offline al 100%.

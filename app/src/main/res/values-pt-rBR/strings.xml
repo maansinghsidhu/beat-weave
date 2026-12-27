@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeatWeave</string>
+    <string name="widget_description">Acompanhe seu ritmo de romance ativo e inicie um sprint de escrita de 15 minutos.</string>
+    <string name="shortcut_sprint_short">Sprint de 15m</string>
+    <string name="shortcut_sprint_long">Iniciar sprint de escrita de 15 minutos</string>
+    <string name="shortcut_beat_short">Novo Beat</string>
+    <string name="shortcut_beat_long">Fixar novo cartão de beat no mural</string>
+</resources>

@@ -1,0 +1,15 @@
+BeatWeave é o estúdio de escrita criativa offline definitivo para romancistas e roteiristas.
+
+Recursos principais:
+- Mural Canvas 2D infinito: organize cenas e beats espacialmente.
+- Teia de relacionamento de personagens.
+- Cronômetro de sprint de palavras de 15, 30 e 45 minutos.
+- Widget Glance para tela inicial e atalhos.
+- Exportações em Markdown, Fountain, CSV e JSON.
+
+Recursos Pro:
+- Auditor de continuidade Gemini 2.5 Flash e OCR de fotos.
+- Tratamento em PDF e arquivos ZIP Scrivener OPML+Fountain.
+- Cofre multi-livros e sincronização opcional com Firestore.
+
+Sem anúncios, 100% privacidade offline.

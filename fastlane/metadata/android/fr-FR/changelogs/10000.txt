@@ -1,0 +1,1 @@
+Version initiale v1.0.0 : tableau de liège infini, web de personnages, sprints et export.

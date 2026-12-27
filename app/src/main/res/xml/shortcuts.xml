@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="shortcut_sprint_15"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_sprint"
+        android:shortcutShortLabel="@string/shortcut_sprint_short"
+        android:shortcutLongLabel="@string/shortcut_sprint_long">
+        <intent
+            android:action="com.northfield.beatweave.ACTION_START_SPRINT_15"
+            android:targetPackage="com.northfield.beatweave"
+            android:targetClass="com.northfield.beatweave.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_new_beat"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_beat"
+        android:shortcutShortLabel="@string/shortcut_beat_short"
+        android:shortcutLongLabel="@string/shortcut_beat_long">
+        <intent
+            android:action="com.northfield.beatweave.ACTION_NEW_BEAT"
+            android:targetPackage="com.northfield.beatweave"
+            android:targetClass="com.northfield.beatweave.MainActivity" />
+    </shortcut>
+</shortcuts>

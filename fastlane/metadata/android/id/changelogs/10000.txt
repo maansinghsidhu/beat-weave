@@ -1,0 +1,1 @@
+Rilis awal v1.0.0: papan gabus kanvas tak terbatas, web karakter, sprint kata, widget, dan ekspor.

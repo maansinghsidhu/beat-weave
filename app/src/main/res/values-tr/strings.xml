@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeatWeave</string>
+    <string name="widget_description">Aktif roman vuruşunuzu takip edin ve 15 dakikalık kelime sprinti başlatın.</string>
+    <string name="shortcut_sprint_short">15dk Sprint</string>
+    <string name="shortcut_sprint_long">15 dakikalık kelime sprinti başlat</string>
+    <string name="shortcut_beat_short">Yeni Vuruş</string>
+    <string name="shortcut_beat_long">Pano duvarına yeni vuruş kartı iğnele</string>
+</resources>

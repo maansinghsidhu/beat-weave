@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeatWeave</string>
+    <string name="widget_description">Lacak ketukan novel aktif Anda dan mulai lari cepat kata 15 menit.</string>
+    <string name="shortcut_sprint_short">Sprint 15m</string>
+    <string name="shortcut_sprint_long">Mulai sprint kata 15 menit</string>
+    <string name="shortcut_beat_short">Beat Baru</string>
+    <string name="shortcut_beat_long">Sematkan kartu beat baru ke papan gabus</string>
+</resources>

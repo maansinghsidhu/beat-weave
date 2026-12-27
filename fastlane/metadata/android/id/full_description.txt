@@ -1,0 +1,15 @@
+BeatWeave adalah studio penulisan kreatif offline utama untuk novelis dan penulis skenario.
+
+Fitur Utama:
+- Papan Gabus Kanvas 2D Tak Terbatas: Atur adegan dan alur cerita secara spasial.
+- Web Hubungan Karakter Berarah Pegas.
+- Timer Sprint Kata 15, 30, dan 45 menit.
+- Widget Beranda Glance & Pintasan Aplikasi.
+- Ekspor Markdown, Fountain, CSV, dan JSON offline.
+
+Fitur Pro:
+- Auditor Kontinuitas Gemini 2.5 Flash & OCR foto.
+- Treatment PDF & arsip ZIP Scrivener OPML+Fountain.
+- Vault multi-buku & sinkronisasi cloud opsional.
+
+Tanpa iklan, privasi 100% offline.

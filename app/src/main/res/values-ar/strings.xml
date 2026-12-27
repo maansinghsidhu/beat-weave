@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeatWeave</string>
+    <string name="widget_description">تتبع إيقاع روايتك النشط وابدأ جري الكلمات لمدة 15 دقيقة.</string>
+    <string name="shortcut_sprint_short">سبرنت 15د</string>
+    <string name="shortcut_sprint_long">بدء جري الكلمات لمدة 15 دقيقة</string>
+    <string name="shortcut_beat_short">نبضة جديدة</string>
+    <string name="shortcut_beat_long">تثبيت بطاقة نبضة جديدة على لوحة الفلين</string>
+</resources>
