@@ -1,0 +1,45 @@
+appId: com.northfield.beatweave
+---
+- launchApp
+- assertVisible:
+    id: "lens_character_web"
+- tapOn:
+    id: "lens_character_web"
+- assertVisible:
+    id: "character_web_canvas"
+- takeScreenshot: "02_character_web"
+- tapOn:
+    id: "character_add_button"
+- assertVisible:
+    id: "character_name_input"
+- tapOn:
+    id: "character_name_input"
+- inputText: "Bramwell"
+- hideKeyboard
+- tapOn:
+    id: "character_save_button"
+- assertVisible: "Bramwell"
+- tapOn:
+    id: "lens_word_sprint"
+- assertVisible:
+    id: "sprint_timer_display"
+- tapOn:
+    id: "sprint_duration_30"
+- assertVisible: "30:00"
+- scrollUntilVisible:
+    element:
+      id: "sprint_words_input"
+    direction: DOWN
+- tapOn:
+    id: "sprint_words_input"
+- inputText: "350"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "sprint_log_button"
+    direction: DOWN
+- tapOn:
+    id: "sprint_log_button"
+- assertVisible:
+    id: "top_pacing_summary"
+- takeScreenshot: "02_word_sprint_logged"
