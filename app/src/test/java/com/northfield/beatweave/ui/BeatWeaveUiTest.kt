@@ -7,10 +7,8 @@ import com.northfield.beatweave.MainActivity
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(qualifiers = "w411dp-h915dp")
 class BeatWeaveUiTest {
 
     @get:Rule
@@ -29,8 +27,10 @@ class BeatWeaveUiTest {
             .assertTextContains("The Brass Cartridge")
         composeRule.onNodeWithTag("corkboard_add_beat_button").performClick()
 
-        composeRule.onNodeWithTag("beat_title_input").performTextInput("Signal Flare on the Pier")
-        composeRule.onNodeWithTag("beat_synopsis_input").performTextInput("Clara spots Vance's cutter in the fog.")
+        composeRule.onNodeWithTag("beat_title_input").performScrollTo().performTextInput("Signal Flare on the Pier")
+        composeRule.onNodeWithTag("beat_synopsis_input")
+            .performScrollTo()
+            .performTextInput("Clara spots Vance's cutter in the fog.")
         composeRule.onNodeWithTag("beat_save_button").performClick()
 
         composeRule.onNodeWithTag("corkboard_toggle_list_mode").performClick()
@@ -89,8 +89,8 @@ class BeatWeaveUiTest {
 
         composeRule.onNodeWithTag("vault_upgrade_pro_button").performScrollTo().performClick()
         composeRule.onNodeWithTag("paywall_sheet").assertIsDisplayed()
-        composeRule.onNodeWithTag("paywall_plan_yearly").assertIsDisplayed()
-        composeRule.onNodeWithTag("paywall_plan_monthly").assertIsDisplayed()
-        composeRule.onNodeWithTag("paywall_plan_lifetime").assertIsDisplayed()
+        composeRule.onNodeWithTag("paywall_plan_yearly").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("paywall_plan_monthly").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("paywall_plan_lifetime").performScrollTo().assertIsDisplayed()
     }
 }
