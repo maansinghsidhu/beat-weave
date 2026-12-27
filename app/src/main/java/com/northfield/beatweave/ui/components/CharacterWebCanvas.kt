@@ -29,12 +29,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.northfield.beatweave.R
 import com.northfield.beatweave.domain.CharacterEdge
 import com.northfield.beatweave.domain.CharacterNode
 import com.northfield.beatweave.domain.CharacterRelationType
@@ -88,7 +90,7 @@ fun CharacterWebStudioPane(
             ) {
                 Icon(Icons.Outlined.PersonAdd, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Add Character")
+                Text(stringResource(R.string.char_add_button))
             }
             OutlinedButton(
                 onClick = { showAddEdgeDialog = true },
@@ -99,11 +101,10 @@ fun CharacterWebStudioPane(
             ) {
                 Icon(Icons.Outlined.AddLink, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Link Arc (${edges.size})")
+                Text(stringResource(R.string.char_link_arc_fmt, edges.size))
             }
         }
 
-        // Interactive Graph Canvas
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -229,7 +230,6 @@ fun CharacterWebStudioPane(
             }
         }
 
-        // Legend + Relationship Edges Roster
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -255,6 +255,8 @@ fun CharacterWebStudioPane(
         }
 
         val charById = characters.associateBy { it.id }
+        val unknownChar = stringResource(R.string.char_unknown)
+        val defaultThread = stringResource(R.string.char_default_thread)
         LazyColumn(
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 104.dp),
@@ -263,15 +265,15 @@ fun CharacterWebStudioPane(
             if (edges.isEmpty()) {
                 item {
                     Text(
-                        text = "No relationship arcs yet. Tap 'Link Arc' to connect characters.",
+                        text = stringResource(R.string.char_no_edges),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             } else {
                 items(edges, key = { it.id }) { edge ->
-                    val fromName = charById[edge.fromCharacterId]?.name ?: "Unknown"
-                    val toName = charById[edge.toCharacterId]?.name ?: "Unknown"
+                    val fromName = charById[edge.fromCharacterId]?.name ?: unknownChar
+                    val toName = charById[edge.toCharacterId]?.name ?: unknownChar
                     val edgeColor = relationColors[edge.relationType] ?: MaterialTheme.colorScheme.primary
                     Surface(
                         shape = RoundedCornerShape(12.dp),
@@ -300,13 +302,13 @@ fun CharacterWebStudioPane(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    text = edge.tensionNote.ifBlank { "Active dramatic thread" },
+                                    text = edge.tensionNote.ifBlank { defaultThread },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             IconButton(onClick = { onDeleteEdge(edge.id) }) {
-                                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Remove relationship arc")
+                                Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.cd_remove_arc))
                             }
                         }
                     }
@@ -368,13 +370,21 @@ private fun CharacterDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text(if (initial == null) "Add Character Node" else "Edit Character") },
+        title = {
+            Text(
+                if (initial == null) {
+                    stringResource(R.string.char_dialog_add_title)
+                } else {
+                    stringResource(R.string.char_dialog_edit_title)
+                },
+            )
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Character Name *") },
+                    label = { Text(stringResource(R.string.char_field_name)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -397,7 +407,7 @@ private fun CharacterDialog(
                 OutlinedTextField(
                     value = arc,
                     onValueChange = { arc = it },
-                    label = { Text("Arc & Secret Need") },
+                    label = { Text(stringResource(R.string.char_field_arc)) },
                     minLines = 2,
                     maxLines = 4,
                     modifier = Modifier
@@ -414,18 +424,18 @@ private fun CharacterDialog(
                     .heightIn(min = 48.dp)
                     .testTag("character_save_button"),
             ) {
-                Text("Save")
+                Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (onDelete != null) {
                     TextButton(onClick = onDelete, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Delete", color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
                     }
                 }
                 TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         },
@@ -447,10 +457,10 @@ private fun LinkEdgeDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Connect Relationship Arc") },
+        title = { Text(stringResource(R.string.edge_dialog_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("From Character", style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.edge_field_from), style = MaterialTheme.typography.labelMedium)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -465,7 +475,7 @@ private fun LinkEdgeDialog(
                         )
                     }
                 }
-                Text("To Character", style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.edge_field_to), style = MaterialTheme.typography.labelMedium)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -480,7 +490,7 @@ private fun LinkEdgeDialog(
                         )
                     }
                 }
-                Text("Arc Type", style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.edge_field_type), style = MaterialTheme.typography.labelMedium)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -498,7 +508,7 @@ private fun LinkEdgeDialog(
                 OutlinedTextField(
                     value = note,
                     onValueChange = { note = it },
-                    label = { Text("Dramatic Tension / Stake") },
+                    label = { Text(stringResource(R.string.edge_field_tension)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -514,12 +524,12 @@ private fun LinkEdgeDialog(
                     .heightIn(min = 48.dp)
                     .testTag("edge_save_button"),
             ) {
-                Text("Link Arc")
+                Text(stringResource(R.string.edge_action_link))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

@@ -20,6 +20,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.northfield.beatweave.MainActivity
+import com.northfield.beatweave.R
 import com.northfield.beatweave.data.local.BeatWeaveDatabase
 import com.northfield.beatweave.data.local.BeatWeavePreferences
 import com.northfield.beatweave.domain.BeatPacingEngine
@@ -43,6 +44,8 @@ class BeatWeaveSprintWidget : GlanceAppWidget() {
             action = MainActivity.ACTION_START_SPRINT_15
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
+        val nextLine = context.getString(R.string.widget_next_fmt, snapshot.nextBeatTitle)
+        val ctaLine = context.getString(R.string.widget_start_sprint_fmt, snapshot.streakDays)
 
         provideContent {
             GlanceTheme {
@@ -72,7 +75,7 @@ class BeatWeaveSprintWidget : GlanceAppWidget() {
                     }
                     Spacer(modifier = GlanceModifier.height(4.dp))
                     Text(
-                        text = "Next: ${snapshot.nextBeatTitle}",
+                        text = nextLine,
                         style = TextStyle(
                             color = ColorProvider(androidx.compose.ui.graphics.Color(0xFF1E1A16)),
                             fontSize = 13.sp,
@@ -98,7 +101,7 @@ class BeatWeaveSprintWidget : GlanceAppWidget() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(
-                            text = "Start 15m Sprint · ${snapshot.streakDays}d streak",
+                            text = ctaLine,
                             style = TextStyle(
                                 color = ColorProvider(androidx.compose.ui.graphics.Color(0xFFFFFFFF)),
                                 fontSize = 12.sp,
@@ -120,9 +123,9 @@ class BeatWeaveSprintWidget : GlanceAppWidget() {
             val active = novels.firstOrNull { it.id == prefs.activeNovelId } ?: novels.firstOrNull()
             if (active == null) {
                 SprintWidgetSnapshot(
-                    novelTitle = "BeatWeave Studio",
-                    nextBeatTitle = "Open Corkboard",
-                    nextBeatMeta = "Tap to draft your first beat",
+                    novelTitle = context.getString(R.string.studio_default_title),
+                    nextBeatTitle = context.getString(R.string.widget_open_corkboard),
+                    nextBeatMeta = context.getString(R.string.widget_tap_first_beat),
                     streakDays = 0,
                     totalWords = 0,
                 )
@@ -138,11 +141,16 @@ class BeatWeaveSprintWidget : GlanceAppWidget() {
                 val next = summary.nextUncompletedBeat
                 SprintWidgetSnapshot(
                     novelTitle = active.title,
-                    nextBeatTitle = next?.title ?: "All beats drafted",
+                    nextBeatTitle = next?.title ?: context.getString(R.string.widget_all_drafted),
                     nextBeatMeta = if (next != null) {
-                        "${next.beatName} (${next.targetPercent}%) · ${summary.totalWords} words"
+                        context.getString(
+                            R.string.widget_meta_beat_fmt,
+                            next.beatName,
+                            next.targetPercent,
+                            summary.totalWords,
+                        )
                     } else {
-                        "${summary.totalWords} total words"
+                        context.getString(R.string.widget_meta_words_fmt, summary.totalWords)
                     },
                     streakDays = summary.currentStreakDays,
                     totalWords = summary.totalWords,
@@ -150,9 +158,9 @@ class BeatWeaveSprintWidget : GlanceAppWidget() {
             }
         }.getOrElse {
             SprintWidgetSnapshot(
-                novelTitle = "BeatWeave Studio",
-                nextBeatTitle = "15m Word Sprint",
-                nextBeatMeta = "Tap to launch sprint timer",
+                novelTitle = context.getString(R.string.studio_default_title),
+                nextBeatTitle = context.getString(R.string.widget_default_title),
+                nextBeatMeta = context.getString(R.string.widget_tap_launch),
                 streakDays = 0,
                 totalWords = 0,
             )

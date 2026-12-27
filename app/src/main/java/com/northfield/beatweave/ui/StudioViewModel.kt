@@ -2,9 +2,11 @@ package com.northfield.beatweave.ui
 
 import android.app.Activity
 import android.graphics.Bitmap
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.northfield.beatweave.R
 import com.northfield.beatweave.data.BeatWeaveRepository
 import com.northfield.beatweave.data.billing.BillingUiState
 import com.northfield.beatweave.data.export.AndroidDocumentExporter
@@ -19,11 +21,11 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.UUID
 
-enum class StudioLens(val label: String) {
-    CORKBOARD("Corkboard"),
-    CHARACTER_WEB("Web"),
-    WORD_SPRINT("Sprint"),
-    STUDIO_VAULT("Vault"),
+enum class StudioLens(@StringRes val labelRes: Int) {
+    CORKBOARD(R.string.lens_corkboard),
+    CHARACTER_WEB(R.string.lens_web),
+    WORD_SPRINT(R.string.lens_sprint),
+    STUDIO_VAULT(R.string.lens_vault),
 }
 
 data class SprintTimerState(

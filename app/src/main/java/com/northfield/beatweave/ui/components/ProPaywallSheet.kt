@@ -13,9 +13,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.beatweave.R
 import com.northfield.beatweave.data.billing.BillingPlanUi
 import com.northfield.beatweave.data.billing.BillingUiState
 import com.northfield.beatweave.data.billing.PurchaseStatus
@@ -58,11 +60,15 @@ fun ProPaywallSheet(
                 )
                 Column {
                     Text(
-                        text = if (effectiveTier == AppTier.PRO) "BeatWeave Pro Active" else "Upgrade to BeatWeave Pro",
+                        text = if (effectiveTier == AppTier.PRO) {
+                            stringResource(R.string.paywall_title_pro)
+                        } else {
+                            stringResource(R.string.paywall_title_upgrade)
+                        },
                         style = MaterialTheme.typography.headlineSmall,
                     )
                     Text(
-                        text = "Built for multi-book authors & screenwriters",
+                        text = stringResource(R.string.paywall_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -76,7 +82,7 @@ fun ProPaywallSheet(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
-                        text = "Pending Google Play payment detected. Pro unlocks automatically once your payment settles.",
+                        text = stringResource(R.string.paywall_pending_notice),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onTertiaryContainer,
                         modifier = Modifier.padding(12.dp),
@@ -84,10 +90,10 @@ fun ProPaywallSheet(
                 }
             }
 
-            ProBenefitRow("Gemini 2.5 Flash Beat-Gap & Continuity Auditor + Photo Card OCR")
-            ProBenefitRow("Unlimited novels & screenplays + Hero's Journey & Romance beat templates")
-            ProBenefitRow("Branded agent-ready PDF treatment + Scrivener OPML/Fountain ZIP")
-            ProBenefitRow("Optional Google Sign-In multi-device Firestore cloud sync & Snapshots")
+            ProBenefitRow(stringResource(R.string.paywall_benefit_ai))
+            ProBenefitRow(stringResource(R.string.paywall_benefit_projects))
+            ProBenefitRow(stringResource(R.string.paywall_benefit_exports))
+            ProBenefitRow(stringResource(R.string.paywall_benefit_sync))
 
             billingState.plans.forEach { plan ->
                 val tag = when {
@@ -113,13 +119,13 @@ fun ProPaywallSheet(
                         .heightIn(min = 48.dp)
                         .testTag("paywall_restore_button"),
                 ) {
-                    Text("Restore Purchases")
+                    Text(stringResource(R.string.paywall_restore))
                 }
                 TextButton(
                     onClick = onDismiss,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Close")
+                    Text(stringResource(R.string.action_close))
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -192,7 +198,7 @@ private fun PlanCard(
                             color = MaterialTheme.colorScheme.primary,
                         ) {
                             Text(
-                                text = "BEST VALUE",
+                                text = stringResource(R.string.paywall_best_value),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
