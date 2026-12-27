@@ -48,7 +48,7 @@
     <string name="beat_action_save_card">Enregistrer la Carte</string>
     <string name="char_add_button">Ajouter un Personnage</string>
     <string name="char_link_arc_fmt">Lier l\'Arc (%1$d)</string>
-    <string name="char_no_edges">Aucun arc de relation. Appuyez sur \'Lier l\\'arc\' pour connecter.</string>
+    <string name="char_no_edges">Aucun arc de relation. Appuyez sur \'Lier l\'arc\' pour connecter.</string>
     <string name="char_unknown">Inconnu</string>
     <string name="char_default_thread">Fil dramatique actif</string>
     <string name="cd_remove_arc">Supprimer l\'arc de relation</string>
