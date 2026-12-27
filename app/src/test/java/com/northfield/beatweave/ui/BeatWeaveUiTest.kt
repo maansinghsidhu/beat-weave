@@ -33,11 +33,13 @@ class BeatWeaveUiTest {
             .performTextInput("Clara spots Vance's cutter in the fog.")
         composeRule.onNodeWithTag("beat_save_button").performClick()
 
-        composeRule.onNodeWithTag("corkboard_toggle_list_mode").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithText("Signal Flare on the Pier").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("beat_title_input").fetchSemanticsNodes().isEmpty()
         }
-        composeRule.onNodeWithText("Signal Flare on the Pier").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("corkboard_toggle_list_mode").performClick()
+        composeRule.onNodeWithTag("corkboard_list_view")
+            .performScrollToNode(hasText("Signal Flare on the Pier"))
+        composeRule.onNodeWithText("Signal Flare on the Pier").assertIsDisplayed()
     }
 
     @Test
@@ -63,10 +65,12 @@ class BeatWeaveUiTest {
 
         // Word Sprint
         composeRule.onNodeWithTag("lens_word_sprint").performClick()
-        composeRule.onNodeWithTag("sprint_duration_30").performScrollTo().performClick()
-        composeRule.onNodeWithTag("sprint_timer_display").performScrollTo().assertTextContains("30:00")
+        composeRule.onNodeWithTag("sprint_start_pause_button").performScrollTo()
+        composeRule.onNodeWithTag("sprint_duration_30").performClick()
+        composeRule.onNodeWithTag("sprint_timer_display").assertTextContains("30:00")
         composeRule.onNodeWithTag("sprint_words_input").performScrollTo().performTextInput("350")
-        composeRule.onNodeWithTag("sprint_log_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("export_markdown_button").performScrollTo()
+        composeRule.onNodeWithTag("sprint_log_button").performClick()
 
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule
@@ -79,7 +83,11 @@ class BeatWeaveUiTest {
 
         // Studio Vault -> Pro Preview -> Continuity Audit -> Paywall
         composeRule.onNodeWithTag("lens_studio_vault").performClick()
-        composeRule.onNodeWithTag("vault_pro_preview_switch").performScrollTo().performClick()
+        composeRule.onNodeWithTag("vault_upgrade_pro_button").performScrollTo()
+        composeRule.onNodeWithTag("vault_pro_preview_switch").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("PRO STUDIO", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("vault_run_audit_button").performScrollTo().performClick()
 
         composeRule.waitUntil(timeoutMillis = 10_000) {
