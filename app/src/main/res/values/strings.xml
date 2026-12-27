@@ -6,4 +6,164 @@
     <string name="shortcut_sprint_long">Start 15-minute word sprint</string>
     <string name="shortcut_beat_short">New Beat</string>
     <string name="shortcut_beat_long">Pin new beat card to corkboard</string>
+
+    <!-- Studio Header & Dock -->
+    <string name="studio_default_title">BeatWeave Studio</string>
+    <string name="studio_offline_subtitle">Offline Editorial Studio</string>
+    <string name="studio_pacing_summary_fmt">%1$d / %2$d words · %3$d%% · %4$dd streak</string>
+    <string name="tier_pro_badge">PRO STUDIO</string>
+    <string name="tier_free_badge">FREE · UPGRADE</string>
+    <string name="cd_subscription_tier">Subscription tier</string>
+    <string name="lens_corkboard">Corkboard</string>
+    <string name="lens_web">Web</string>
+    <string name="lens_sprint">Sprint</string>
+    <string name="lens_vault">Vault</string>
+
+    <!-- Corkboard Studio -->
+    <string name="corkboard_lod_macro">Macro Acts</string>
+    <string name="corkboard_lod_detail">Detail Cards</string>
+    <string name="corkboard_lod_standard">Corkboard</string>
+    <string name="corkboard_pin_beat_fmt">Pin Beat (%1$d)</string>
+    <string name="corkboard_canvas_view">Canvas View</string>
+    <string name="corkboard_list_order">List Order</string>
+    <string name="cd_toggle_list_mode">Toggle corkboard list mode</string>
+    <string name="cd_zoom_out">Zoom out corkboard</string>
+    <string name="cd_zoom_in">Zoom in corkboard</string>
+    <string name="cd_mark_incomplete">Mark incomplete</string>
+    <string name="cd_mark_completed">Mark completed</string>
+    <string name="corkboard_tap_to_add_synopsis">Tap to add scene conflict &amp; turning point.</string>
+    <string name="cd_move_beat_earlier">Move beat earlier</string>
+    <string name="cd_move_beat_later">Move beat later</string>
+    <string name="corkboard_empty_title">Your Corkboard Is Clear</string>
+    <string name="corkboard_empty_body">Pin your first Save-the-Cat scene beat to map act pacing and word targets.</string>
+    <string name="corkboard_pin_first_beat">Pin First Beat</string>
+    <string name="beat_dialog_delete_title">Delete Beat Card?</string>
+    <string name="beat_dialog_delete_body_fmt">Remove \'%1$s\' from the corkboard? This cannot be undone.</string>
+    <string name="beat_dialog_new_title">Pin New Beat Card</string>
+    <string name="beat_dialog_edit_title">Edit Beat Card</string>
+    <string name="beat_field_title">Scene Title *</string>
+    <string name="beat_field_label">Beat Label (e.g. Catalyst, Midpoint)</string>
+    <string name="beat_field_act_quadrant">Act Quadrant</string>
+    <string name="beat_field_target_percent" formatted="false">Target %</string>
+    <string name="beat_field_word_target">Word Target</string>
+    <string name="beat_field_pov">POV Character</string>
+    <string name="beat_field_synopsis">Conflict &amp; Turning Point Synopsis</string>
+    <string name="beat_field_polarity_fmt">Emotional Polarity: %1$s</string>
+    <string name="beat_action_save_card">Save Card</string>
+
+    <!-- Character Web -->
+    <string name="char_add_button">Add Character</string>
+    <string name="char_link_arc_fmt">Link Arc (%1$d)</string>
+    <string name="char_no_edges">No relationship arcs yet. Tap \'Link Arc\' to connect characters.</string>
+    <string name="char_unknown">Unknown</string>
+    <string name="char_default_thread">Active dramatic thread</string>
+    <string name="cd_remove_arc">Remove relationship arc</string>
+    <string name="char_dialog_add_title">Add Character Node</string>
+    <string name="char_dialog_edit_title">Edit Character</string>
+    <string name="char_field_name">Character Name *</string>
+    <string name="char_field_arc">Arc &amp; Secret Need</string>
+    <string name="edge_dialog_title">Connect Relationship Arc</string>
+    <string name="edge_field_from">From Character</string>
+    <string name="edge_field_to">To Character</string>
+    <string name="edge_field_type">Arc Type</string>
+    <string name="edge_field_tension">Dramatic Tension / Stake</string>
+    <string name="edge_action_link">Link Arc</string>
+
+    <!-- Word Sprint & Export -->
+    <string name="sprint_streak_title_fmt">%1$d-Day Writing Streak</string>
+    <string name="sprint_velocity_fmt">Avg velocity: %1$d WPM · %2$d logged sprints</string>
+    <string name="sprint_card_title">Typewriter Word Sprint</string>
+    <string name="sprint_duration_chip_fmt">%1$dm Sprint</string>
+    <string name="sprint_pause">Pause Sprint</string>
+    <string name="sprint_start">Start Sprint</string>
+    <string name="cd_reset_sprint">Reset sprint timer</string>
+    <string name="sprint_target_beat">Target Scene Beat</string>
+    <string name="sprint_scratchpad_label">Sprint Scratchpad (auto-counts words)</string>
+    <string name="sprint_external_words_label">Or enter external word count (e.g. 450)</string>
+    <string name="sprint_mark_done">Mark target beat completed on log</string>
+    <string name="sprint_log_button">Log Sprint Words</string>
+    <string name="export_card_title">Manuscript &amp; Beat-Sheet Export</string>
+    <string name="export_card_subtitle_fmt">Export \'%1$s\' cleanly offline with formula-safe CSV cells.</string>
+    <string name="export_default_novel">Novel</string>
+    <string name="export_markdown">Markdown (.md)</string>
+    <string name="export_fountain">Fountain (.fountain)</string>
+    <string name="export_csv">CSV Beat Sheet</string>
+    <string name="export_json">Backup JSON</string>
+    <string name="import_json">Import JSON</string>
+    <string name="export_pro_header_unlocked">Pro Agent &amp; Scrivener Exports</string>
+    <string name="export_pro_header_locked">Pro Exports (Upgrade to Unlock)</string>
+    <string name="export_pdf">PDF Treatment</string>
+    <string name="export_zip">OPML + Fountain ZIP</string>
+
+    <!-- Studio Vault, AI, Cloud & Settings -->
+    <string name="vault_delete_novel_title">Delete Novel Project?</string>
+    <string name="vault_delete_novel_body_fmt">Delete \'%1$s\' and all its beat cards, character arcs, and sprints?</string>
+    <string name="vault_ai_title">Gemini 2.5 Flash Continuity Auditor</string>
+    <string name="vault_ai_desc">Audits Blake Snyder pacing drift, Act II midpoint stakes, and isolated character subplots.</string>
+    <string name="vault_ai_running">Auditing...</string>
+    <string name="vault_ai_run">Run Beat-Gap Audit</string>
+    <string name="vault_ai_scan_card">Scan Index Card</string>
+    <string name="vault_ai_score_fmt">Structural Score: %1$d/100</string>
+    <string name="vault_projects_title">Novel &amp; Screenplay Vault</string>
+    <string name="vault_active_projects_fmt">%1$d active project(s)</string>
+    <string name="vault_new_project">New Project</string>
+    <string name="vault_open">Open</string>
+    <string name="vault_active_badge">ACTIVE</string>
+    <string name="cd_delete_novel">Delete novel</string>
+    <string name="vault_snapshots_title">Version Snapshots (Pro)</string>
+    <string name="vault_checkpoint_label">Checkpoint Label</string>
+    <string name="vault_checkpoint_default">Draft Checkpoint</string>
+    <string name="vault_restore">Restore</string>
+    <string name="vault_cloud_title">Optional Multi-Device Cloud Sync</string>
+    <string name="vault_cloud_signed_in_fmt">Signed in: %1$s</string>
+    <string name="vault_cloud_author_fallback">Author</string>
+    <string name="vault_cloud_offline_desc" formatted="false">100% offline-first. Google Sign-In is completely optional for cross-device Pro sync.</string>
+    <string name="vault_cloud_sign_in">Sign in with Google</string>
+    <string name="vault_cloud_syncing">Syncing...</string>
+    <string name="vault_cloud_sync_now">Sync Workspace</string>
+    <string name="vault_cloud_sign_out">Sign Out</string>
+    <string name="vault_prefs_title">Studio Preferences &amp; Pro Tier</string>
+    <string name="vault_theme_mode">Theme Mode</string>
+    <string name="vault_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="vault_dynamic_color_desc">Blend wallpaper palette instead of Editorial Vellum</string>
+    <string name="vault_pro_preview_title">Pro Preview Mode (QA / Offline Eval)</string>
+    <string name="vault_current_tier_fmt">Current tier: %1$s</string>
+    <string name="vault_manage_pro">Manage Pro Plans</string>
+    <string name="vault_upgrade_pro">Upgrade to Pro</string>
+    <string name="vault_privacy_policy">Privacy Policy</string>
+    <string name="novel_dialog_title">New Novel / Screenplay</string>
+    <string name="novel_field_title">Project Title *</string>
+    <string name="novel_field_genre">Genre</string>
+    <string name="novel_field_target_words">Target Word Count</string>
+    <string name="novel_field_logline">Logline</string>
+    <string name="novel_field_template">Beat Template</string>
+    <string name="novel_template_pro_fmt">%1$s (Pro)</string>
+    <string name="novel_action_create">Create Project</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title_pro">BeatWeave Pro Active</string>
+    <string name="paywall_title_upgrade">Upgrade to BeatWeave Pro</string>
+    <string name="paywall_subtitle">Built for multi-book authors &amp; screenwriters</string>
+    <string name="paywall_pending_notice">Pending Google Play payment detected. Pro unlocks automatically once your payment settles.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash Beat-Gap &amp; Continuity Auditor + Photo Card OCR</string>
+    <string name="paywall_benefit_projects">Unlimited novels &amp; screenplays + Hero\'s Journey &amp; Romance beat templates</string>
+    <string name="paywall_benefit_exports">Branded agent-ready PDF treatment + Scrivener OPML/Fountain ZIP</string>
+    <string name="paywall_benefit_sync">Optional Google Sign-In multi-device Firestore cloud sync &amp; Snapshots</string>
+    <string name="paywall_best_value">BEST VALUE</string>
+    <string name="paywall_restore">Restore Purchases</string>
+
+    <!-- Common Actions & Widget -->
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="widget_next_fmt">Next: %1$s</string>
+    <string name="widget_start_sprint_fmt">Start 15m Sprint · %1$dd streak</string>
+    <string name="widget_open_corkboard">Open Corkboard</string>
+    <string name="widget_tap_first_beat">Tap to draft your first beat</string>
+    <string name="widget_all_drafted">All beats drafted</string>
+    <string name="widget_meta_beat_fmt">%1$s (%2$d%%) · %3$d words</string>
+    <string name="widget_meta_words_fmt">%1$d total words</string>
+    <string name="widget_default_title">15m Word Sprint</string>
+    <string name="widget_tap_launch">Tap to launch sprint timer</string>
 </resources>

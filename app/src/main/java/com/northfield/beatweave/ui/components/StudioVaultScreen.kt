@@ -24,10 +24,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.beatweave.BuildConfig
+import com.northfield.beatweave.R
 import com.northfield.beatweave.data.local.BeatWeaveSettings
 import com.northfield.beatweave.data.local.ThemeModePreference
 import com.northfield.beatweave.data.remote.CloudAccountState
@@ -69,6 +71,7 @@ fun StudioVaultPane(
     val scope = rememberCoroutineScope()
     var novelToDelete by remember { mutableStateOf<NovelProject?>(null) }
     var snapshotLabel by remember { mutableStateOf("") }
+    val defaultCheckpoint = stringResource(R.string.vault_checkpoint_default)
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -97,8 +100,8 @@ fun StudioVaultPane(
         val target = novelToDelete!!
         AlertDialog(
             onDismissRequest = { novelToDelete = null },
-            title = { Text("Delete Novel Project?") },
-            text = { Text("Delete '${target.title}' and all its beat cards, character arcs, and sprints?") },
+            title = { Text(stringResource(R.string.vault_delete_novel_title)) },
+            text = { Text(stringResource(R.string.vault_delete_novel_body_fmt, target.title)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -106,11 +109,13 @@ fun StudioVaultPane(
                         novelToDelete = null
                     },
                 ) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { novelToDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { novelToDelete = null }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
             },
         )
     }
@@ -122,10 +127,9 @@ fun StudioVaultPane(
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 108.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        // Gemini 2.5 Flash Continuity Auditor
-        VaultCard(title = "Gemini 2.5 Flash Continuity Auditor") {
+        VaultCard(title = stringResource(R.string.vault_ai_title)) {
             Text(
-                text = "Audits Blake Snyder pacing drift, Act II midpoint stakes, and isolated character subplots.",
+                text = stringResource(R.string.vault_ai_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -150,7 +154,13 @@ fun StudioVaultPane(
                         Icon(Icons.Outlined.AutoFixHigh, contentDescription = null, modifier = Modifier.size(18.dp))
                     }
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(if (isAuditing) "Auditing..." else "Run Beat-Gap Audit")
+                    Text(
+                        if (isAuditing) {
+                            stringResource(R.string.vault_ai_running)
+                        } else {
+                            stringResource(R.string.vault_ai_run)
+                        },
+                    )
                 }
 
                 OutlinedButton(
@@ -166,7 +176,7 @@ fun StudioVaultPane(
                 ) {
                     Icon(Icons.Outlined.DocumentScanner, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Scan Index Card")
+                    Text(stringResource(R.string.vault_ai_scan_card))
                 }
             }
 
@@ -186,7 +196,7 @@ fun StudioVaultPane(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "Structural Score: ${auditReport.overallScore}/100",
+                                text = stringResource(R.string.vault_ai_score_fmt, auditReport.overallScore),
                                 style = MaterialTheme.typography.titleMedium.merge(TabularMetricStyle),
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.testTag("vault_audit_score"),
@@ -226,15 +236,14 @@ fun StudioVaultPane(
             }
         }
 
-        // Multi-Book Vault & Snapshots
-        VaultCard(title = "Novel & Screenplay Vault") {
+        VaultCard(title = stringResource(R.string.vault_projects_title)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${novels.size} active project(s)",
+                    text = stringResource(R.string.vault_active_projects_fmt, novels.size),
                     style = MaterialTheme.typography.labelMedium.merge(TabularMetricStyle),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -246,7 +255,7 @@ fun StudioVaultPane(
                 ) {
                     Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("New Project")
+                    Text(stringResource(R.string.vault_new_project))
                 }
             }
 
@@ -287,11 +296,11 @@ fun StudioVaultPane(
                                 onClick = { onSelectNovel(novel.id) },
                                 modifier = Modifier.heightIn(min = 48.dp),
                             ) {
-                                Text("Open")
+                                Text(stringResource(R.string.vault_open))
                             }
                         } else {
                             Text(
-                                text = "ACTIVE",
+                                text = stringResource(R.string.vault_active_badge),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(horizontal = 8.dp),
@@ -299,7 +308,7 @@ fun StudioVaultPane(
                         }
                         if (novels.size > 1) {
                             IconButton(onClick = { novelToDelete = novel }) {
-                                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete novel")
+                                Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.cd_delete_novel))
                             }
                         }
                     }
@@ -307,7 +316,7 @@ fun StudioVaultPane(
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Text("Version Snapshots (Pro)", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.vault_snapshots_title), style = MaterialTheme.typography.labelLarge)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -316,20 +325,20 @@ fun StudioVaultPane(
                 OutlinedTextField(
                     value = snapshotLabel,
                     onValueChange = { snapshotLabel = it },
-                    label = { Text("Checkpoint Label") },
+                    label = { Text(stringResource(R.string.vault_checkpoint_label)) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
                 Button(
                     onClick = {
-                        onCreateSnapshot(snapshotLabel.ifBlank { "Draft Checkpoint" })
+                        onCreateSnapshot(snapshotLabel.ifBlank { defaultCheckpoint })
                         snapshotLabel = ""
                     },
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .testTag("vault_create_snapshot_button"),
                 ) {
-                    Text("Save")
+                    Text(stringResource(R.string.action_save))
                 }
             }
 
@@ -345,19 +354,23 @@ fun StudioVaultPane(
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = { onRestoreSnapshot(snap) }) {
-                        Text("Restore")
+                        Text(stringResource(R.string.vault_restore))
                     }
                 }
             }
         }
 
-        // Optional Cloud Sync
-        VaultCard(title = "Optional Multi-Device Cloud Sync") {
+        VaultCard(title = stringResource(R.string.vault_cloud_title)) {
             Text(
                 text = if (cloudAccount.isSignedIn) {
-                    "Signed in: ${cloudAccount.userEmail ?: cloudAccount.userDisplayName ?: "Author"}"
+                    stringResource(
+                        R.string.vault_cloud_signed_in_fmt,
+                        cloudAccount.userEmail
+                            ?: cloudAccount.userDisplayName
+                            ?: stringResource(R.string.vault_cloud_author_fallback),
+                    )
                 } else {
-                    "100% offline-first. Google Sign-In is completely optional for cross-device Pro sync."
+                    stringResource(R.string.vault_cloud_offline_desc)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -376,7 +389,7 @@ fun StudioVaultPane(
                     ) {
                         Icon(Icons.Outlined.CloudQueue, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Sign in with Google")
+                        Text(stringResource(R.string.vault_cloud_sign_in))
                     }
                 } else {
                     Button(
@@ -384,21 +397,26 @@ fun StudioVaultPane(
                         enabled = !cloudAccount.isSyncing,
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text(if (cloudAccount.isSyncing) "Syncing..." else "Sync Workspace")
+                        Text(
+                            if (cloudAccount.isSyncing) {
+                                stringResource(R.string.vault_cloud_syncing)
+                            } else {
+                                stringResource(R.string.vault_cloud_sync_now)
+                            },
+                        )
                     }
                     OutlinedButton(
                         onClick = onSignOutGoogle,
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text("Sign Out")
+                        Text(stringResource(R.string.vault_cloud_sign_out))
                     }
                 }
             }
         }
 
-        // Studio Theme, Pro Preview & Privacy
-        VaultCard(title = "Studio Preferences & Pro Tier") {
-            Text("Theme Mode", style = MaterialTheme.typography.labelMedium)
+        VaultCard(title = stringResource(R.string.vault_prefs_title)) {
+            Text(stringResource(R.string.vault_theme_mode), style = MaterialTheme.typography.labelMedium)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -421,9 +439,9 @@ fun StudioVaultPane(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Material You Dynamic Color", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.vault_dynamic_color_title), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = "Blend wallpaper palette instead of Editorial Vellum",
+                        text = stringResource(R.string.vault_dynamic_color_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -440,9 +458,9 @@ fun StudioVaultPane(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Pro Preview Mode (QA / Offline Eval)", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.vault_pro_preview_title), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = "Current tier: ${effectiveTier.name}",
+                        text = stringResource(R.string.vault_current_tier_fmt, effectiveTier.name),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -464,7 +482,13 @@ fun StudioVaultPane(
                         .heightIn(min = 48.dp)
                         .testTag("vault_upgrade_pro_button"),
                 ) {
-                    Text(if (effectiveTier == AppTier.PRO) "Manage Pro Plans" else "Upgrade to Pro")
+                    Text(
+                        if (effectiveTier == AppTier.PRO) {
+                            stringResource(R.string.vault_manage_pro)
+                        } else {
+                            stringResource(R.string.vault_upgrade_pro)
+                        },
+                    )
                 }
                 OutlinedButton(
                     onClick = {
@@ -476,7 +500,7 @@ fun StudioVaultPane(
                     },
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Privacy Policy")
+                    Text(stringResource(R.string.vault_privacy_policy))
                 }
             }
         }
@@ -520,7 +544,7 @@ fun CreateNovelDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Novel / Screenplay") },
+        title = { Text(stringResource(R.string.novel_dialog_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -529,21 +553,21 @@ fun CreateNovelDialog(
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Project Title *") },
+                    label = { Text(stringResource(R.string.novel_field_title)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = genre,
                     onValueChange = { genre = it },
-                    label = { Text("Genre") },
+                    label = { Text(stringResource(R.string.novel_field_genre)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = targetWordsText,
                     onValueChange = { targetWordsText = it.filter(Char::isDigit).take(6) },
-                    label = { Text("Target Word Count") },
+                    label = { Text(stringResource(R.string.novel_field_target_words)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
@@ -551,19 +575,25 @@ fun CreateNovelDialog(
                 OutlinedTextField(
                     value = logline,
                     onValueChange = { logline = it },
-                    label = { Text("Logline") },
+                    label = { Text(stringResource(R.string.novel_field_logline)) },
                     minLines = 2,
                     maxLines = 4,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text("Beat Template", style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.novel_field_template), style = MaterialTheme.typography.labelMedium)
                 BeatTemplateType.entries.forEach { candidate ->
                     val locked = candidate.isProOnly && effectiveTier != AppTier.PRO
                     FilterChip(
                         selected = template == candidate,
                         onClick = { template = candidate },
                         label = {
-                            Text(if (locked) "${candidate.displayName} (Pro)" else candidate.displayName)
+                            Text(
+                                if (locked) {
+                                    stringResource(R.string.novel_template_pro_fmt, candidate.displayName)
+                                } else {
+                                    candidate.displayName
+                                },
+                            )
                         },
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -586,12 +616,12 @@ fun CreateNovelDialog(
                 enabled = title.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Create Project")
+                Text(stringResource(R.string.novel_action_create))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

@@ -18,9 +18,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.beatweave.R
 import com.northfield.beatweave.domain.*
 import com.northfield.beatweave.ui.SprintTimerState
 import com.northfield.beatweave.ui.theme.TabularMetricStyle
@@ -88,7 +90,6 @@ fun WordSprintStudioPane(
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 108.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        // Streak & Velocity Card
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.secondaryContainer,
@@ -105,12 +106,16 @@ fun WordSprintStudioPane(
             ) {
                 Column {
                     Text(
-                        text = "${pacing?.currentStreakDays ?: 0}-Day Writing Streak",
+                        text = stringResource(R.string.sprint_streak_title_fmt, pacing?.currentStreakDays ?: 0),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
                     Text(
-                        text = "Avg velocity: ${pacing?.averageWpm ?: 0} WPM · ${sprints.size} logged sprints",
+                        text = stringResource(
+                            R.string.sprint_velocity_fmt,
+                            pacing?.averageWpm ?: 0,
+                            sprints.size,
+                        ),
                         style = MaterialTheme.typography.labelMedium.merge(TabularMetricStyle),
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
@@ -124,7 +129,6 @@ fun WordSprintStudioPane(
             }
         }
 
-        // Typewriter Timer Card
         Surface(
             shape = RoundedCornerShape(18.dp),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -137,7 +141,7 @@ fun WordSprintStudioPane(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    text = "Typewriter Word Sprint",
+                    text = stringResource(R.string.sprint_card_title),
                     style = MaterialTheme.typography.headlineSmall,
                 )
 
@@ -149,7 +153,7 @@ fun WordSprintStudioPane(
                         FilterChip(
                             selected = timerState.selectedDurationMinutes == duration,
                             onClick = { onSelectDuration(duration) },
-                            label = { Text("${duration}m Sprint") },
+                            label = { Text(stringResource(R.string.sprint_duration_chip_fmt, duration)) },
                             modifier = Modifier
                                 .heightIn(min = 48.dp)
                                 .testTag("sprint_duration_$duration"),
@@ -188,7 +192,13 @@ fun WordSprintStudioPane(
                             contentDescription = null,
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (timerState.isRunning) "Pause Sprint" else "Start Sprint")
+                        Text(
+                            if (timerState.isRunning) {
+                                stringResource(R.string.sprint_pause)
+                            } else {
+                                stringResource(R.string.sprint_start)
+                            },
+                        )
                     }
                     OutlinedButton(
                         onClick = onResetTimer,
@@ -196,12 +206,12 @@ fun WordSprintStudioPane(
                             .heightIn(min = 48.dp)
                             .testTag("sprint_reset_button"),
                     ) {
-                        Icon(Icons.Outlined.Replay, contentDescription = "Reset sprint timer")
+                        Icon(Icons.Outlined.Replay, contentDescription = stringResource(R.string.cd_reset_sprint))
                     }
                 }
 
                 if (beats.isNotEmpty()) {
-                    Text("Target Scene Beat", style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.sprint_target_beat), style = MaterialTheme.typography.labelMedium)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -228,7 +238,7 @@ fun WordSprintStudioPane(
                 OutlinedTextField(
                     value = timerState.draftText,
                     onValueChange = onDraftTextChange,
-                    label = { Text("Sprint Scratchpad (auto-counts words)") },
+                    label = { Text(stringResource(R.string.sprint_scratchpad_label)) },
                     minLines = 3,
                     maxLines = 6,
                     modifier = Modifier
@@ -239,7 +249,7 @@ fun WordSprintStudioPane(
                 OutlinedTextField(
                     value = timerState.quickLoggedWords,
                     onValueChange = onQuickWordsChange,
-                    label = { Text("Or enter external word count (e.g. 450)") },
+                    label = { Text(stringResource(R.string.sprint_external_words_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier
@@ -255,7 +265,7 @@ fun WordSprintStudioPane(
                         checked = timerState.markBeatDoneOnLog,
                         onCheckedChange = onToggleMarkBeatDone,
                     )
-                    Text("Mark target beat completed on log", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.sprint_mark_done), style = MaterialTheme.typography.bodyMedium)
                 }
 
                 Button(
@@ -267,12 +277,11 @@ fun WordSprintStudioPane(
                 ) {
                     Icon(Icons.Outlined.Check, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Log Sprint Words")
+                    Text(stringResource(R.string.sprint_log_button))
                 }
             }
         }
 
-        // Export & Backup Studio
         Surface(
             shape = RoundedCornerShape(18.dp),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -285,11 +294,14 @@ fun WordSprintStudioPane(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
-                    text = "Manuscript & Beat-Sheet Export",
+                    text = stringResource(R.string.export_card_title),
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 Text(
-                    text = "Export '${novel?.title ?: "Novel"}' cleanly offline with formula-safe CSV cells.",
+                    text = stringResource(
+                        R.string.export_card_subtitle_fmt,
+                        novel?.title ?: stringResource(R.string.export_default_novel),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -304,7 +316,7 @@ fun WordSprintStudioPane(
                             .heightIn(min = 48.dp)
                             .testTag("export_markdown_button"),
                     ) {
-                        Text("Markdown (.md)")
+                        Text(stringResource(R.string.export_markdown))
                     }
                     OutlinedButton(
                         onClick = onExportFountain,
@@ -312,7 +324,7 @@ fun WordSprintStudioPane(
                             .heightIn(min = 48.dp)
                             .testTag("export_fountain_button"),
                     ) {
-                        Text("Fountain (.fountain)")
+                        Text(stringResource(R.string.export_fountain))
                     }
                     OutlinedButton(
                         onClick = onExportCsv,
@@ -320,7 +332,7 @@ fun WordSprintStudioPane(
                             .heightIn(min = 48.dp)
                             .testTag("export_csv_button"),
                     ) {
-                        Text("CSV Beat Sheet")
+                        Text(stringResource(R.string.export_csv))
                     }
                     OutlinedButton(
                         onClick = onExportJson,
@@ -328,19 +340,23 @@ fun WordSprintStudioPane(
                             .heightIn(min = 48.dp)
                             .testTag("export_json_button"),
                     ) {
-                        Text("Backup JSON")
+                        Text(stringResource(R.string.export_json))
                     }
                     OutlinedButton(
                         onClick = { importLauncher.launch(arrayOf("application/json", "text/*")) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text("Import JSON")
+                        Text(stringResource(R.string.import_json))
                     }
                 }
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Text(
-                    text = if (effectiveTier == AppTier.PRO) "Pro Agent & Scrivener Exports" else "Pro Exports (Upgrade to Unlock)",
+                    text = if (effectiveTier == AppTier.PRO) {
+                        stringResource(R.string.export_pro_header_unlocked)
+                    } else {
+                        stringResource(R.string.export_pro_header_locked)
+                    },
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -357,7 +373,7 @@ fun WordSprintStudioPane(
                     ) {
                         Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("PDF Treatment")
+                        Text(stringResource(R.string.export_pdf))
                     }
                     Button(
                         onClick = onExportScrivenerZip,
@@ -367,7 +383,7 @@ fun WordSprintStudioPane(
                     ) {
                         Icon(Icons.Outlined.FolderZip, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("OPML + Fountain ZIP")
+                        Text(stringResource(R.string.export_zip))
                     }
                 }
             }

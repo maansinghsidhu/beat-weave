@@ -14,9 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.beatweave.R
 import com.northfield.beatweave.domain.AppTier
 import com.northfield.beatweave.domain.NovelProject
 import com.northfield.beatweave.domain.PacingSummary
@@ -57,7 +59,7 @@ fun StudioHeaderBar(
                         .padding(vertical = 2.dp),
                 ) {
                     Text(
-                        text = novel?.title ?: "BeatWeave Studio",
+                        text = novel?.title ?: stringResource(R.string.studio_default_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -66,9 +68,15 @@ fun StudioHeaderBar(
                     )
                     Text(
                         text = if (pacing != null) {
-                            "${pacing.totalWords} / ${pacing.targetTotalWords} words · ${pacing.completionPercent}% · ${pacing.currentStreakDays}d streak"
+                            stringResource(
+                                R.string.studio_pacing_summary_fmt,
+                                pacing.totalWords,
+                                pacing.targetTotalWords,
+                                pacing.completionPercent,
+                                pacing.currentStreakDays,
+                            )
                         } else {
-                            "Offline Editorial Studio"
+                            stringResource(R.string.studio_offline_subtitle)
                         },
                         style = MaterialTheme.typography.labelMedium.merge(TabularMetricStyle),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -82,7 +90,11 @@ fun StudioHeaderBar(
                     onClick = onOpenPaywall,
                     label = {
                         Text(
-                            text = if (tier == AppTier.PRO) "PRO STUDIO" else "FREE · UPGRADE",
+                            text = if (tier == AppTier.PRO) {
+                                stringResource(R.string.tier_pro_badge)
+                            } else {
+                                stringResource(R.string.tier_free_badge)
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             maxLines = 1,
                         )
@@ -90,7 +102,7 @@ fun StudioHeaderBar(
                     leadingIcon = {
                         Icon(
                             imageVector = if (tier == AppTier.PRO) Icons.Outlined.Verified else Icons.Outlined.AutoAwesome,
-                            contentDescription = "Subscription tier",
+                            contentDescription = stringResource(R.string.cd_subscription_tier),
                             modifier = Modifier.size(16.dp),
                         )
                     },
@@ -242,6 +254,7 @@ private fun DockButton(
     } else {
         MaterialTheme.colorScheme.onSurfaceVariant
     }
+    val label = stringResource(lens.labelRes)
 
     Column(
         modifier = modifier
@@ -256,13 +269,13 @@ private fun DockButton(
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = lens.label,
+            contentDescription = label,
             tint = fgColor,
             modifier = Modifier.size(20.dp),
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
-            text = lens.label,
+            text = label,
             style = MaterialTheme.typography.labelSmall,
             color = fgColor,
             maxLines = 1,

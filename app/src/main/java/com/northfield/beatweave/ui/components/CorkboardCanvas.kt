@@ -30,12 +30,14 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.northfield.beatweave.R
 import com.northfield.beatweave.domain.BeatAct
 import com.northfield.beatweave.domain.BeatCard
 import com.northfield.beatweave.ui.theme.TabularMetricStyle
@@ -122,9 +124,9 @@ private fun CorkboardToolbar(
     onOpenNewBeat: () -> Unit,
 ) {
     val lodLabel = when {
-        zoomScale < 0.78f -> "Macro Acts"
-        zoomScale > 1.25f -> "Detail Cards"
-        else -> "Corkboard"
+        zoomScale < 0.78f -> stringResource(R.string.corkboard_lod_macro)
+        zoomScale > 1.25f -> stringResource(R.string.corkboard_lod_detail)
+        else -> stringResource(R.string.corkboard_lod_standard)
     }
 
     Row(
@@ -144,17 +146,25 @@ private fun CorkboardToolbar(
         ) {
             Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Pin Beat ($beatCount)")
+            Text(stringResource(R.string.corkboard_pin_beat_fmt, beatCount))
         }
 
         FilterChip(
             selected = isListMode,
             onClick = onToggleListMode,
-            label = { Text(if (isListMode) "Canvas View" else "List Order") },
+            label = {
+                Text(
+                    if (isListMode) {
+                        stringResource(R.string.corkboard_canvas_view)
+                    } else {
+                        stringResource(R.string.corkboard_list_order)
+                    },
+                )
+            },
             leadingIcon = {
                 Icon(
                     imageVector = if (isListMode) Icons.Outlined.GridView else Icons.Outlined.FormatListNumbered,
-                    contentDescription = "Toggle corkboard list mode",
+                    contentDescription = stringResource(R.string.cd_toggle_list_mode),
                     modifier = Modifier.size(18.dp),
                 )
             },
@@ -174,7 +184,7 @@ private fun CorkboardToolbar(
                         onClick = onZoomOut,
                         modifier = Modifier.testTag("corkboard_zoom_out"),
                     ) {
-                        Icon(Icons.Outlined.ZoomOut, contentDescription = "Zoom out corkboard")
+                        Icon(Icons.Outlined.ZoomOut, contentDescription = stringResource(R.string.cd_zoom_out))
                     }
                     Text(
                         text = "$lodLabel ${(zoomScale * 100).roundToInt()}%",
@@ -188,7 +198,7 @@ private fun CorkboardToolbar(
                         onClick = onZoomIn,
                         modifier = Modifier.testTag("corkboard_zoom_in"),
                     ) {
-                        Icon(Icons.Outlined.ZoomIn, contentDescription = "Zoom in corkboard")
+                        Icon(Icons.Outlined.ZoomIn, contentDescription = stringResource(R.string.cd_zoom_in))
                     }
                 }
             }
@@ -251,7 +261,6 @@ private fun SpatialCorkboardCanvas(
                 x += step
             }
 
-            // Draw Act Swimlane dividers on the infinite corkboard
             BeatAct.entries.forEachIndexed { laneIdx, _ ->
                 val laneX = panOffset.x + laneIdx * (laneWidthPx + gapPx)
                 drawLine(
@@ -391,7 +400,11 @@ private fun CorkboardIndexCard(
                 ) {
                     Icon(
                         imageVector = if (beat.isCompleted) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
-                        contentDescription = if (beat.isCompleted) "Mark incomplete" else "Mark completed",
+                        contentDescription = if (beat.isCompleted) {
+                            stringResource(R.string.cd_mark_incomplete)
+                        } else {
+                            stringResource(R.string.cd_mark_completed)
+                        },
                         tint = if (beat.isCompleted) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
                     )
@@ -409,7 +422,7 @@ private fun CorkboardIndexCard(
             if (!isMacro) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Text(
-                    text = beat.synopsis.ifBlank { "Tap to add scene conflict & turning point." },
+                    text = beat.synopsis.ifBlank { stringResource(R.string.corkboard_tap_to_add_synopsis) },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = if (isDetail) 4 else 2,
@@ -440,7 +453,7 @@ private fun CorkboardIndexCard(
                     ) {
                         Icon(
                             Icons.Outlined.ArrowUpward,
-                            contentDescription = "Move beat earlier",
+                            contentDescription = stringResource(R.string.cd_move_beat_earlier),
                             modifier = Modifier.size(16.dp),
                         )
                     }
@@ -452,7 +465,7 @@ private fun CorkboardIndexCard(
                     ) {
                         Icon(
                             Icons.Outlined.ArrowDownward,
-                            contentDescription = "Move beat later",
+                            contentDescription = stringResource(R.string.cd_move_beat_later),
                             modifier = Modifier.size(16.dp),
                         )
                     }
@@ -509,11 +522,11 @@ private fun EmptyCorkboardState(onOpenNewBeat: () -> Unit) {
                 modifier = Modifier.size(48.dp),
             )
             Text(
-                text = "Your Corkboard Is Clear",
+                text = stringResource(R.string.corkboard_empty_title),
                 style = MaterialTheme.typography.headlineSmall,
             )
             Text(
-                text = "Pin your first Save-the-Cat scene beat to map act pacing and word targets.",
+                text = stringResource(R.string.corkboard_empty_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -521,7 +534,7 @@ private fun EmptyCorkboardState(onOpenNewBeat: () -> Unit) {
                 onClick = onOpenNewBeat,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Pin First Beat")
+                Text(stringResource(R.string.corkboard_pin_first_beat))
             }
         }
     }
@@ -557,15 +570,17 @@ fun BeatEditorDialog(
     if (showDeleteConfirm && onDelete != null) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text("Delete Beat Card?") },
-            text = { Text("Remove '${initialBeat?.title ?: title}' from the corkboard? This cannot be undone.") },
+            title = { Text(stringResource(R.string.beat_dialog_delete_title)) },
+            text = { Text(stringResource(R.string.beat_dialog_delete_body_fmt, initialBeat?.title ?: title)) },
             confirmButton = {
                 TextButton(onClick = onDelete) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteConfirm = false }) { Text("Cancel") }
+                TextButton(onClick = { showDeleteConfirm = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
             },
         )
     }
@@ -575,7 +590,11 @@ fun BeatEditorDialog(
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
-                text = if (initialBeat == null) "Pin New Beat Card" else "Edit Beat Card",
+                text = if (initialBeat == null) {
+                    stringResource(R.string.beat_dialog_new_title)
+                } else {
+                    stringResource(R.string.beat_dialog_edit_title)
+                },
                 style = MaterialTheme.typography.headlineSmall,
             )
         },
@@ -589,7 +608,7 @@ fun BeatEditorDialog(
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Scene Title *") },
+                    label = { Text(stringResource(R.string.beat_field_title)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -598,13 +617,13 @@ fun BeatEditorDialog(
                 OutlinedTextField(
                     value = beatName,
                     onValueChange = { beatName = it },
-                    label = { Text("Beat Label (e.g. Catalyst, Midpoint)") },
+                    label = { Text(stringResource(R.string.beat_field_label)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("beat_name_input"),
                 )
-                Text("Act Quadrant", style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.beat_field_act_quadrant), style = MaterialTheme.typography.labelMedium)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -623,14 +642,14 @@ fun BeatEditorDialog(
                     OutlinedTextField(
                         value = targetPercentText,
                         onValueChange = { targetPercentText = it.filter(Char::isDigit).take(3) },
-                        label = { Text("Target %") },
+                        label = { Text(stringResource(R.string.beat_field_target_percent)) },
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
                     OutlinedTextField(
                         value = targetWordsText,
                         onValueChange = { targetWordsText = it.filter(Char::isDigit).take(6) },
-                        label = { Text("Word Target") },
+                        label = { Text(stringResource(R.string.beat_field_word_target)) },
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
@@ -638,7 +657,7 @@ fun BeatEditorDialog(
                 OutlinedTextField(
                     value = pov,
                     onValueChange = { pov = it },
-                    label = { Text("POV Character") },
+                    label = { Text(stringResource(R.string.beat_field_pov)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -647,15 +666,16 @@ fun BeatEditorDialog(
                 OutlinedTextField(
                     value = synopsis,
                     onValueChange = { synopsis = it },
-                    label = { Text("Conflict & Turning Point Synopsis") },
+                    label = { Text(stringResource(R.string.beat_field_synopsis)) },
                     minLines = 3,
                     maxLines = 5,
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("beat_synopsis_input"),
                 )
+                val polaritySign = if (charge > 0) "+$charge" else "$charge"
                 Text(
-                    text = "Emotional Polarity: ${if (charge > 0) "+$charge" else "$charge"}",
+                    text = stringResource(R.string.beat_field_polarity_fmt, polaritySign),
                     style = MaterialTheme.typography.labelMedium.merge(TabularMetricStyle),
                 )
                 Slider(
@@ -687,7 +707,7 @@ fun BeatEditorDialog(
                     .heightIn(min = 48.dp)
                     .testTag("beat_save_button"),
             ) {
-                Text("Save Card")
+                Text(stringResource(R.string.beat_action_save_card))
             }
         },
         dismissButton = {
@@ -699,14 +719,14 @@ fun BeatEditorDialog(
                             .heightIn(min = 48.dp)
                             .testTag("beat_delete_button"),
                     ) {
-                        Text("Delete", color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
                     }
                 }
                 TextButton(
                     onClick = onDismiss,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         },

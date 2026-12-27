@@ -104,6 +104,12 @@ android {
         includeInBundle = false
     }
 
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     lint {
         abortOnError = true
         warningsAsErrors = false
