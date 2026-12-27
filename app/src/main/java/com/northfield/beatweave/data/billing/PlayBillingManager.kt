@@ -32,7 +32,8 @@ interface BillingGateway {
 
 class PlayBillingManager(
     context: Context,
-) : BillingGateway, PurchasesUpdatedListener {
+) : BillingGateway,
+    PurchasesUpdatedListener {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _billingState = MutableStateFlow(BillingUiState())

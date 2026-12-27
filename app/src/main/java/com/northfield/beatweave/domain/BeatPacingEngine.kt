@@ -174,12 +174,13 @@ object BeatPacingEngine {
             )
         }
 
-        val penalty = findings.sumOf {
-            when (it.severity) {
+        val penalty = findings.sumOf { finding ->
+            val points: Int = when (finding.severity) {
                 AuditSeverity.CRITICAL -> 20
                 AuditSeverity.WARNING -> 9
                 AuditSeverity.STRENGTH -> 0
             }
+            points
         }
         val score = (96 - penalty).coerceIn(25, 99)
 

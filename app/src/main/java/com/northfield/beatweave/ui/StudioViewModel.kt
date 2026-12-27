@@ -803,8 +803,6 @@ class StudioViewModel(
         private val exporter: AndroidDocumentExporter,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return StudioViewModel(repository, exporter) as T
-        }
+        override fun <T : ViewModel> create(modelClass: Class<T>): T = StudioViewModel(repository, exporter) as T
     }
 }
