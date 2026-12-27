@@ -9,11 +9,12 @@ plugins {
 }
 
 val keystorePropsFile = rootProject.file("keystore.properties")
-val keystoreProps = Properties().apply {
-    if (keystorePropsFile.exists()) {
-        keystorePropsFile.inputStream().use(::load)
+val keystoreProps =
+    Properties().apply {
+        if (keystorePropsFile.exists()) {
+            keystorePropsFile.inputStream().use(::load)
+        }
     }
-}
 
 android {
     namespace = "com.northfield.beatweave"
@@ -45,13 +46,14 @@ android {
             val envAlias = System.getenv("PLAY_KEY_ALIAS")
             val envKeyPass = System.getenv("PLAY_KEY_PASSWORD")
 
-            val resolvedFile = when {
-                !envPath.isNullOrBlank() && file(envPath).exists() -> file(envPath)
-                !envPath.isNullOrBlank() && rootProject.file(envPath).exists() -> rootProject.file(envPath)
-                keystoreProps.getProperty("storeFile")?.let { rootProject.file(it).exists() } == true ->
-                    rootProject.file(keystoreProps.getProperty("storeFile"))
-                else -> null
-            }
+            val resolvedFile =
+                when {
+                    !envPath.isNullOrBlank() && file(envPath).exists() -> file(envPath)
+                    !envPath.isNullOrBlank() && rootProject.file(envPath).exists() -> rootProject.file(envPath)
+                    keystoreProps.getProperty("storeFile")?.let { rootProject.file(it).exists() } == true ->
+                        rootProject.file(keystoreProps.getProperty("storeFile"))
+                    else -> null
+                }
 
             if (resolvedFile != null) {
                 storeFile = resolvedFile
@@ -125,11 +127,12 @@ android {
 
     packaging {
         resources {
-            excludes += setOf(
-                "/META-INF/{AL2.0,LGPL2.1}",
-                "META-INF/INDEX.LIST",
-                "META-INF/DEPENDENCIES",
-            )
+            excludes +=
+                setOf(
+                    "/META-INF/{AL2.0,LGPL2.1}",
+                    "META-INF/INDEX.LIST",
+                    "META-INF/DEPENDENCIES",
+                )
         }
     }
 }

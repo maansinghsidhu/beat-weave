@@ -19,7 +19,6 @@ class BeatWeaveApplication : Application() {
         val auditor = ContinuityAuditorService(this)
         val cloudSync = CloudSyncRepository(this)
         BeatWeaveRepository(
-            context = this,
             dao = db.beatWeaveDao(),
             preferences = prefs,
             billingGateway = billing,

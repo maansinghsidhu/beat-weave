@@ -20,7 +20,6 @@ class AndroidDocumentExporter(
 ) {
     suspend fun writeExportFile(
         fileName: String,
-        mimeType: String,
         content: String,
     ): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
@@ -40,102 +39,41 @@ class AndroidDocumentExporter(
         val outFile = File(dir, "$safeSlug-treatment.pdf")
 
         val pdf = PdfDocument()
-        val pageWidth = 595
-        val pageHeight = 842
-        val margin = 44f
+        val paints = PdfPaints()
+        val cursor = PdfCursor(pdf = pdf, pageWidth = 595, pageHeight = 842, margin = 44f)
+        cursor.startNewPage()
 
-        val titlePaint = Paint().apply {
-            color = Color.parseColor("#9E3B24")
-            textSize = 22f
-            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
-            isAntiAlias = true
-        }
-        val headingPaint = Paint().apply {
-            color = Color.parseColor("#1E1A16")
-            textSize = 13f
-            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
-            isAntiAlias = true
-        }
-        val bodyPaint = Paint().apply {
-            color = Color.parseColor("#3B332C")
-            textSize = 10.5f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-            isAntiAlias = true
-        }
-        val metaPaint = Paint().apply {
-            color = Color.parseColor("#2F6B5E")
-            textSize = 9.5f
-            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-            isAntiAlias = true
-        }
-
-        var pageNumber = 1
-        var page = pdf.startPage(PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create())
-        var canvas = page.canvas
-        var y = 56f
-
-        canvas.drawColor(Color.parseColor("#FAF6EE"))
-        canvas.drawText(novel.title, margin, y, titlePaint)
-        y += 22f
-        canvas.drawText("${novel.genre} · ${novel.templateType.displayName} · Target ${novel.targetTotalWords} words", margin, y, metaPaint)
-        y += 20f
-        if (novel.logline.isNotBlank()) {
-            y = drawWrappedText(canvas, novel.logline, margin, y, pageWidth - margin * 2, bodyPaint, 14f)
-            y += 12f
-        }
-
+        cursor.drawHeader(novel, paints)
         beats.sortedBy { it.orderIndex }.forEach { beat ->
-            if (y > pageHeight - 100f) {
-                pdf.finishPage(page)
-                pageNumber++
-                page = pdf.startPage(PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create())
-                canvas = page.canvas
-                canvas.drawColor(Color.parseColor("#FAF6EE"))
-                y = 52f
-            }
-            canvas.drawText("${beat.orderIndex + 1}. ${beat.title}", margin, y, headingPaint)
-            y += 15f
-            canvas.drawText(
-                "${beat.act.displayLabel} · ${beat.beatName} (${beat.targetPercent}%) · ${beat.wordCount}/${beat.targetWordCount} words",
-                margin,
-                y,
-                metaPaint,
+            cursor.ensureSpace(100f)
+            cursor.drawLine(
+                "${beat.orderIndex + 1}. ${beat.title}",
+                paints.heading,
+                15f,
             )
-            y += 14f
+            cursor.drawLine(
+                "${beat.act.displayLabel} · ${beat.beatName} (${beat.targetPercent}%) · ${beat.wordCount}/${beat.targetWordCount} words",
+                paints.meta,
+                14f,
+            )
             if (beat.synopsis.isNotBlank()) {
-                y = drawWrappedText(canvas, beat.synopsis, margin, y, pageWidth - margin * 2, bodyPaint, 13f)
+                cursor.drawWrapped(beat.synopsis, paints.body, 13f)
             }
-            y += 10f
+            cursor.advance(10f)
         }
 
         if (characters.isNotEmpty()) {
-            if (y > pageHeight - 120f) {
-                pdf.finishPage(page)
-                pageNumber++
-                page = pdf.startPage(PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create())
-                canvas = page.canvas
-                canvas.drawColor(Color.parseColor("#FAF6EE"))
-                y = 52f
-            }
-            canvas.drawText("Character Roster", margin, y, titlePaint)
-            y += 20f
+            cursor.ensureSpace(120f)
+            cursor.drawLine("Character Roster", paints.title, 20f)
             characters.forEach { character ->
-                if (y > pageHeight - 70f) {
-                    pdf.finishPage(page)
-                    pageNumber++
-                    page = pdf.startPage(PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create())
-                    canvas = page.canvas
-                    canvas.drawColor(Color.parseColor("#FAF6EE"))
-                    y = 52f
-                }
-                canvas.drawText("${character.name} (${character.role.displayLabel})", margin, y, headingPaint)
-                y += 14f
-                y = drawWrappedText(canvas, character.arcSummary, margin, y, pageWidth - margin * 2, bodyPaint, 13f)
-                y += 8f
+                cursor.ensureSpace(70f)
+                cursor.drawLine("${character.name} (${character.role.displayLabel})", paints.heading, 14f)
+                cursor.drawWrapped(character.arcSummary, paints.body, 13f)
+                cursor.advance(8f)
             }
         }
 
-        pdf.finishPage(page)
+        cursor.finish()
         FileOutputStream(outFile).use { stream ->
             pdf.writeTo(stream)
         }
@@ -154,19 +92,16 @@ class AndroidDocumentExporter(
         val zipFile = File(dir, "$safeSlug-scrivener-bundle.zip")
 
         ZipOutputStream(FileOutputStream(zipFile)).use { zip ->
-            val opml = ExportCodec.toOpml(novel, beats)
             zip.putNextEntry(ZipEntry("$safeSlug.opml"))
-            zip.write(opml.toByteArray(Charsets.UTF_8))
+            zip.write(ExportCodec.toOpml(novel, beats).toByteArray(Charsets.UTF_8))
             zip.closeEntry()
 
-            val fountain = ExportCodec.toFountain(novel, beats)
             zip.putNextEntry(ZipEntry("$safeSlug.fountain"))
-            zip.write(fountain.toByteArray(Charsets.UTF_8))
+            zip.write(ExportCodec.toFountain(novel, beats).toByteArray(Charsets.UTF_8))
             zip.closeEntry()
 
-            val markdown = ExportCodec.toMarkdown(novel, beats, characters, edges)
             zip.putNextEntry(ZipEntry("$safeSlug.md"))
-            zip.write(markdown.toByteArray(Charsets.UTF_8))
+            zip.write(ExportCodec.toMarkdown(novel, beats, characters, edges).toByteArray(Charsets.UTF_8))
             zip.closeEntry()
         }
         zipFile
@@ -194,34 +129,107 @@ class AndroidDocumentExporter(
         context.startActivity(chooser)
     }
 
-    private fun drawWrappedText(
-        canvas: android.graphics.Canvas,
-        text: String,
-        x: Float,
-        startY: Float,
-        maxWidth: Float,
-        paint: Paint,
-        lineHeight: Float,
-    ): Float {
-        var y = startY
-        val words = text.split(Regex("\\s+"))
-        val line = StringBuilder()
-        for (word in words) {
-            val candidate = if (line.isEmpty()) word else "$line $word"
-            if (paint.measureText(candidate) <= maxWidth) {
-                line.clear()
-                line.append(candidate)
-            } else {
-                canvas.drawText(line.toString(), x, y, paint)
-                y += lineHeight
-                line.clear()
-                line.append(word)
+    private class PdfPaints {
+        val title = Paint().apply {
+            color = Color.parseColor("#9E3B24")
+            textSize = 22f
+            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+            isAntiAlias = true
+        }
+        val heading = Paint().apply {
+            color = Color.parseColor("#1E1A16")
+            textSize = 13f
+            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+            isAntiAlias = true
+        }
+        val body = Paint().apply {
+            color = Color.parseColor("#3B332C")
+            textSize = 10.5f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+            isAntiAlias = true
+        }
+        val meta = Paint().apply {
+            color = Color.parseColor("#2F6B5E")
+            textSize = 9.5f
+            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
+            isAntiAlias = true
+        }
+    }
+
+    private class PdfCursor(
+        private val pdf: PdfDocument,
+        private val pageWidth: Int,
+        private val pageHeight: Int,
+        private val margin: Float,
+    ) {
+        private var pageNumber = 0
+        private var currentPage: PdfDocument.Page? = null
+        private var y = 56f
+
+        fun startNewPage() {
+            currentPage?.let(pdf::finishPage)
+            pageNumber++
+            val info = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create()
+            currentPage = pdf.startPage(info).also {
+                it.canvas.drawColor(Color.parseColor("#FAF6EE"))
+            }
+            y = 54f
+        }
+
+        fun ensureSpace(requiredHeight: Float) {
+            if (y > pageHeight - requiredHeight) {
+                startNewPage()
             }
         }
-        if (line.isNotEmpty()) {
-            canvas.drawText(line.toString(), x, y, paint)
-            y += lineHeight
+
+        fun drawHeader(novel: NovelProject, paints: PdfPaints) {
+            drawLine(novel.title, paints.title, 22f)
+            drawLine(
+                "${novel.genre} · ${novel.templateType.displayName} · Target ${novel.targetTotalWords} words",
+                paints.meta,
+                20f,
+            )
+            if (novel.logline.isNotBlank()) {
+                drawWrapped(novel.logline, paints.body, 14f)
+                advance(12f)
+            }
         }
-        return y
+
+        fun drawLine(text: String, paint: Paint, stepY: Float) {
+            currentPage?.canvas?.drawText(text, margin, y, paint)
+            y += stepY
+        }
+
+        fun advance(stepY: Float) {
+            y += stepY
+        }
+
+        fun drawWrapped(text: String, paint: Paint, lineHeight: Float) {
+            val canvas = currentPage?.canvas ?: return
+            val maxWidth = pageWidth - margin * 2
+            val words = text.split(Regex("\\s+"))
+            val line = StringBuilder()
+            for (word in words) {
+                val candidate = if (line.isEmpty()) word else "$line $word"
+                if (paint.measureText(candidate) <= maxWidth) {
+                    line.clear()
+                    line.append(candidate)
+                } else {
+                    canvas.drawText(line.toString(), margin, y, paint)
+                    y += lineHeight
+                    line.clear()
+                    line.append(word)
+                }
+            }
+            if (line.isNotEmpty()) {
+                canvas.drawText(line.toString(), margin, y, paint)
+                y += lineHeight
+            }
+        }
+
+        fun finish() {
+            currentPage?.let(pdf::finishPage)
+            currentPage = null
+        }
     }
 }

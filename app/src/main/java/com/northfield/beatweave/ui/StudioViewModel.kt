@@ -294,33 +294,14 @@ class StudioViewModel(
         }
     }
 
-    fun addBeat(
-        title: String,
-        beatName: String,
-        act: BeatAct,
-        targetPercent: Int,
-        synopsis: String,
-        povCharacter: String,
-        targetWordCount: Int,
-        emotionalCharge: Int,
-    ) {
+    fun addBeat(draft: NewBeatDraft) {
         val novelId = uiState.value.activeNovel?.id ?: return
         viewModelScope.launch {
-            repository.addNewBeat(
-                novelId = novelId,
-                title = title,
-                beatName = beatName,
-                act = act,
-                targetPercent = targetPercent,
-                synopsis = synopsis,
-                povCharacter = povCharacter,
-                targetWordCount = targetWordCount,
-                emotionalCharge = emotionalCharge,
-            )
+            repository.addNewBeat(novelId = novelId, draft = draft)
             localUiState.update {
                 it.copy(
                     showNewBeatDialog = false,
-                    statusBanner = "Pinned '$title' to ${act.displayLabel}.",
+                    statusBanner = "Pinned '${draft.title}' to ${draft.act.displayLabel}.",
                 )
             }
         }
@@ -484,18 +465,20 @@ class StudioViewModel(
             it.copy(sprintTimer = it.sprintTimer.copy(isRunning = true, remainingSeconds = resetRem))
         }
         timerJob = viewModelScope.launch {
-            while (true) {
+            var keepTicking = true
+            while (keepTicking) {
                 delay(1_000L)
                 val current = localUiState.value.sprintTimer
-                if (!current.isRunning) break
-                if (current.remainingSeconds <= 1) {
+                if (!current.isRunning) {
+                    keepTicking = false
+                } else if (current.remainingSeconds <= 1) {
                     localUiState.update {
                         it.copy(
                             sprintTimer = it.sprintTimer.copy(remainingSeconds = 0, isRunning = false),
                             statusBanner = "Sprint bell! Log your words to lock today's streak.",
                         )
                     }
-                    break
+                    keepTicking = false
                 } else {
                     localUiState.update {
                         it.copy(sprintTimer = it.sprintTimer.copy(remainingSeconds = current.remainingSeconds - 1))
@@ -570,7 +553,7 @@ class StudioViewModel(
         val novel = state.activeNovel ?: return
         viewModelScope.launch {
             val content = ExportCodec.toMarkdown(novel, state.beats, state.characters, state.edges)
-            val file = exporter.writeExportFile("${novel.title}.md", "text/markdown", content)
+            val file = exporter.writeExportFile("${novel.title}.md", content)
             exporter.launchShareIntent(file, "text/markdown", "Export Beat Sheet (Markdown)")
             localUiState.update { it.copy(statusBanner = "Prepared ${file.name} for sharing.") }
         }
@@ -581,7 +564,7 @@ class StudioViewModel(
         val novel = state.activeNovel ?: return
         viewModelScope.launch {
             val content = ExportCodec.toFountain(novel, state.beats)
-            val file = exporter.writeExportFile("${novel.title}.fountain", "text/plain", content)
+            val file = exporter.writeExportFile("${novel.title}.fountain", content)
             exporter.launchShareIntent(file, "text/plain", "Export Fountain Screenplay")
             localUiState.update { it.copy(statusBanner = "Prepared ${file.name} for sharing.") }
         }
@@ -592,7 +575,7 @@ class StudioViewModel(
         val novel = state.activeNovel ?: return
         viewModelScope.launch {
             val content = ExportCodec.toCsv(novel, state.beats)
-            val file = exporter.writeExportFile("${novel.title}-beats.csv", "text/csv", content)
+            val file = exporter.writeExportFile("${novel.title}-beats.csv", content)
             exporter.launchShareIntent(file, "text/csv", "Export Beat Sheet CSV")
             localUiState.update { it.copy(statusBanner = "Prepared ${file.name} (formula-safe CSV).") }
         }
@@ -603,7 +586,7 @@ class StudioViewModel(
         val novel = state.activeNovel ?: return
         viewModelScope.launch {
             val content = ExportCodec.toBackupJson(novel, state.beats, state.characters, state.edges, state.sprints)
-            val file = exporter.writeExportFile("${novel.title}-backup.json", "application/json", content)
+            val file = exporter.writeExportFile("${novel.title}-backup.json", content)
             exporter.launchShareIntent(file, "application/json", "Export BeatWeave JSON Backup")
             localUiState.update { it.copy(statusBanner = "Prepared ${file.name} backup.") }
         }
@@ -710,14 +693,16 @@ class StudioViewModel(
                 val act = runCatching { BeatAct.valueOf(draft.act) }.getOrDefault(BeatAct.ACT_II_A)
                 repository.addNewBeat(
                     novelId = novel.id,
-                    title = draft.title,
-                    beatName = draft.beatName,
-                    act = act,
-                    targetPercent = 50,
-                    synopsis = draft.synopsis,
-                    povCharacter = draft.povCharacter,
-                    targetWordCount = 3000,
-                    emotionalCharge = 1,
+                    draft = NewBeatDraft(
+                        title = draft.title,
+                        beatName = draft.beatName,
+                        act = act,
+                        targetPercent = 50,
+                        synopsis = draft.synopsis,
+                        povCharacter = draft.povCharacter,
+                        targetWordCount = 3000,
+                        emotionalCharge = 1,
+                    ),
                 )
                 localUiState.update {
                     it.copy(

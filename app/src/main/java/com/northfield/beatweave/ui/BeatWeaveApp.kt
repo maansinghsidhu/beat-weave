@@ -16,6 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.beatweave.data.local.ThemeModePreference
+import com.northfield.beatweave.domain.NewBeatDraft
 import com.northfield.beatweave.ui.components.*
 import com.northfield.beatweave.ui.theme.BeatWeaveTheme
 
@@ -178,7 +179,18 @@ fun BeatWeaveApp(
                 initialBeat = null,
                 onDismiss = { viewModel.setShowNewBeatDialog(false) },
                 onSave = { title, beatName, act, pct, synopsis, pov, targetWords, charge ->
-                    viewModel.addBeat(title, beatName, act, pct, synopsis, pov, targetWords, charge)
+                    viewModel.addBeat(
+                        NewBeatDraft(
+                            title = title,
+                            beatName = beatName,
+                            act = act,
+                            targetPercent = pct,
+                            synopsis = synopsis,
+                            povCharacter = pov,
+                            targetWordCount = targetWords,
+                            emotionalCharge = charge,
+                        ),
+                    )
                 },
             )
         }

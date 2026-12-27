@@ -54,6 +54,17 @@ data class BeatCard(
     val updatedAtEpochMs: Long,
 )
 
+data class NewBeatDraft(
+    val title: String,
+    val beatName: String,
+    val act: BeatAct,
+    val targetPercent: Int,
+    val synopsis: String,
+    val povCharacter: String,
+    val targetWordCount: Int,
+    val emotionalCharge: Int,
+)
+
 enum class CharacterRole(val displayLabel: String) {
     PROTAGONIST("Protagonist"),
     ANTAGONIST("Antagonist"),

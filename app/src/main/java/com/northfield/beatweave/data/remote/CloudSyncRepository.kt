@@ -163,111 +163,8 @@ class CloudSyncRepository(
         return@withContext runCatching {
             val batch = db.batch()
             val userRoot = db.collection("users").document(uid)
-            var count = 0
-
-            novels.forEach { novel ->
-                val ref = userRoot.collection("records").document("novels")
-                    .collection("items").document(novel.id)
-                batch.set(
-                    ref,
-                    mapOf(
-                        "id" to novel.id,
-                        "title" to novel.title,
-                        "logline" to novel.logline,
-                        "genre" to novel.genre,
-                        "targetTotalWords" to novel.targetTotalWords,
-                        "templateType" to novel.templateType.name,
-                        "updatedAtEpochMs" to novel.updatedAtEpochMs,
-                    ),
-                    SetOptions.merge(),
-                )
-                count++
-            }
-
-            beats.forEach { beat ->
-                val ref = userRoot.collection("records").document("beat_cards")
-                    .collection("items").document(beat.id)
-                batch.set(
-                    ref,
-                    mapOf(
-                        "id" to beat.id,
-                        "novelId" to beat.novelId,
-                        "orderIndex" to beat.orderIndex,
-                        "title" to beat.title,
-                        "beatName" to beat.beatName,
-                        "act" to beat.act.name,
-                        "targetPercent" to beat.targetPercent,
-                        "synopsis" to beat.synopsis,
-                        "povCharacter" to beat.povCharacter,
-                        "wordCount" to beat.wordCount,
-                        "targetWordCount" to beat.targetWordCount,
-                        "emotionalCharge" to beat.emotionalCharge,
-                        "isCompleted" to beat.isCompleted,
-                        "updatedAtEpochMs" to beat.updatedAtEpochMs,
-                    ),
-                    SetOptions.merge(),
-                )
-                count++
-            }
-
-            characters.forEach { node ->
-                val ref = userRoot.collection("records").document("character_nodes")
-                    .collection("items").document(node.id)
-                batch.set(
-                    ref,
-                    mapOf(
-                        "id" to node.id,
-                        "novelId" to node.novelId,
-                        "name" to node.name,
-                        "role" to node.role.name,
-                        "arcSummary" to node.arcSummary,
-                        "xFraction" to node.xFraction,
-                        "yFraction" to node.yFraction,
-                        "updatedAtEpochMs" to node.updatedAtEpochMs,
-                    ),
-                    SetOptions.merge(),
-                )
-                count++
-            }
-
-            edges.forEach { edge ->
-                val ref = userRoot.collection("records").document("character_edges")
-                    .collection("items").document(edge.id)
-                batch.set(
-                    ref,
-                    mapOf(
-                        "id" to edge.id,
-                        "novelId" to edge.novelId,
-                        "fromCharacterId" to edge.fromCharacterId,
-                        "toCharacterId" to edge.toCharacterId,
-                        "relationType" to edge.relationType.name,
-                        "tensionNote" to edge.tensionNote,
-                        "updatedAtEpochMs" to edge.updatedAtEpochMs,
-                    ),
-                    SetOptions.merge(),
-                )
-                count++
-            }
-
-            sprints.forEach { sprint ->
-                val ref = userRoot.collection("records").document("word_sprints")
-                    .collection("items").document(sprint.id)
-                batch.set(
-                    ref,
-                    mapOf(
-                        "id" to sprint.id,
-                        "novelId" to sprint.novelId,
-                        "beatCardId" to sprint.beatCardId,
-                        "durationMinutes" to sprint.durationMinutes,
-                        "wordsWritten" to sprint.wordsWritten,
-                        "wpm" to sprint.wpm,
-                        "completedEpochDay" to sprint.completedEpochDay,
-                        "createdAtEpochMs" to sprint.createdAtEpochMs,
-                    ),
-                    SetOptions.merge(),
-                )
-                count++
-            }
+            val count = stageNovelAndBeatWrites(batch, userRoot, novels, beats) +
+                stageCharacterAndSprintWrites(batch, userRoot, characters, edges, sprints)
 
             batch.set(
                 userRoot.collection("preferences").document("studio"),
@@ -292,6 +189,121 @@ class CloudSyncRepository(
                 statusMessage = err.localizedMessage ?: "Cloud sync failed. Offline data remains intact.",
             )
         }
+    }
+
+    private fun stageNovelAndBeatWrites(
+        batch: com.google.firebase.firestore.WriteBatch,
+        userRoot: com.google.firebase.firestore.DocumentReference,
+        novels: List<NovelProject>,
+        beats: List<BeatCard>,
+    ): Int {
+        var count = 0
+        novels.forEach { novel ->
+            val ref = userRoot.collection("records").document("novels").collection("items").document(novel.id)
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to novel.id,
+                    "title" to novel.title,
+                    "logline" to novel.logline,
+                    "genre" to novel.genre,
+                    "targetTotalWords" to novel.targetTotalWords,
+                    "templateType" to novel.templateType.name,
+                    "updatedAtEpochMs" to novel.updatedAtEpochMs,
+                ),
+                SetOptions.merge(),
+            )
+            count++
+        }
+        beats.forEach { beat ->
+            val ref = userRoot.collection("records").document("beat_cards").collection("items").document(beat.id)
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to beat.id,
+                    "novelId" to beat.novelId,
+                    "orderIndex" to beat.orderIndex,
+                    "title" to beat.title,
+                    "beatName" to beat.beatName,
+                    "act" to beat.act.name,
+                    "targetPercent" to beat.targetPercent,
+                    "synopsis" to beat.synopsis,
+                    "povCharacter" to beat.povCharacter,
+                    "wordCount" to beat.wordCount,
+                    "targetWordCount" to beat.targetWordCount,
+                    "emotionalCharge" to beat.emotionalCharge,
+                    "isCompleted" to beat.isCompleted,
+                    "updatedAtEpochMs" to beat.updatedAtEpochMs,
+                ),
+                SetOptions.merge(),
+            )
+            count++
+        }
+        return count
+    }
+
+    private fun stageCharacterAndSprintWrites(
+        batch: com.google.firebase.firestore.WriteBatch,
+        userRoot: com.google.firebase.firestore.DocumentReference,
+        characters: List<CharacterNode>,
+        edges: List<CharacterEdge>,
+        sprints: List<WordSprintSession>,
+    ): Int {
+        var count = 0
+        characters.forEach { node ->
+            val ref = userRoot.collection("records").document("character_nodes").collection("items").document(node.id)
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to node.id,
+                    "novelId" to node.novelId,
+                    "name" to node.name,
+                    "role" to node.role.name,
+                    "arcSummary" to node.arcSummary,
+                    "xFraction" to node.xFraction,
+                    "yFraction" to node.yFraction,
+                    "updatedAtEpochMs" to node.updatedAtEpochMs,
+                ),
+                SetOptions.merge(),
+            )
+            count++
+        }
+        edges.forEach { edge ->
+            val ref = userRoot.collection("records").document("character_edges").collection("items").document(edge.id)
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to edge.id,
+                    "novelId" to edge.novelId,
+                    "fromCharacterId" to edge.fromCharacterId,
+                    "toCharacterId" to edge.toCharacterId,
+                    "relationType" to edge.relationType.name,
+                    "tensionNote" to edge.tensionNote,
+                    "updatedAtEpochMs" to edge.updatedAtEpochMs,
+                ),
+                SetOptions.merge(),
+            )
+            count++
+        }
+        sprints.forEach { sprint ->
+            val ref = userRoot.collection("records").document("word_sprints").collection("items").document(sprint.id)
+            batch.set(
+                ref,
+                mapOf(
+                    "id" to sprint.id,
+                    "novelId" to sprint.novelId,
+                    "beatCardId" to sprint.beatCardId,
+                    "durationMinutes" to sprint.durationMinutes,
+                    "wordsWritten" to sprint.wordsWritten,
+                    "wpm" to sprint.wpm,
+                    "completedEpochDay" to sprint.completedEpochDay,
+                    "createdAtEpochMs" to sprint.createdAtEpochMs,
+                ),
+                SetOptions.merge(),
+            )
+            count++
+        }
+        return count
     }
 
     suspend fun logAiAuditToCloud(

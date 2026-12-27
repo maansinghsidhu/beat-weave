@@ -1,7 +1,6 @@
 package com.northfield.beatweave.data
 
 import android.app.Activity
-import android.content.Context
 import android.graphics.Bitmap
 import com.northfield.beatweave.data.billing.BillingGateway
 import com.northfield.beatweave.data.billing.BillingUiState
@@ -20,7 +19,6 @@ import java.util.UUID
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class BeatWeaveRepository(
-    private val context: Context,
     private val dao: BeatWeaveDao,
     private val preferences: BeatWeavePreferences,
     private val billingGateway: BillingGateway,
@@ -179,14 +177,7 @@ class BeatWeaveRepository(
 
     suspend fun addNewBeat(
         novelId: String,
-        title: String,
-        beatName: String,
-        act: BeatAct,
-        targetPercent: Int,
-        synopsis: String,
-        povCharacter: String,
-        targetWordCount: Int,
-        emotionalCharge: Int,
+        draft: NewBeatDraft,
     ): BeatCard {
         val now = System.currentTimeMillis()
         val existing = withContext(Dispatchers.IO) { dao.getBeatsForNovel(novelId) }
@@ -194,15 +185,15 @@ class BeatWeaveRepository(
             id = "beat_${UUID.randomUUID().toString().take(8)}",
             novelId = novelId,
             orderIndex = existing.size,
-            title = title.trim(),
-            beatName = beatName.trim().ifBlank { "Scene Beat" },
-            act = act,
-            targetPercent = targetPercent.coerceIn(1, 100),
-            synopsis = synopsis.trim(),
-            povCharacter = povCharacter.trim(),
+            title = draft.title.trim(),
+            beatName = draft.beatName.trim().ifBlank { "Scene Beat" },
+            act = draft.act,
+            targetPercent = draft.targetPercent.coerceIn(1, 100),
+            synopsis = draft.synopsis.trim(),
+            povCharacter = draft.povCharacter.trim(),
             wordCount = 0,
-            targetWordCount = targetWordCount.coerceIn(100, 50000),
-            emotionalCharge = emotionalCharge.coerceIn(-5, 5),
+            targetWordCount = draft.targetWordCount.coerceIn(100, 50000),
+            emotionalCharge = draft.emotionalCharge.coerceIn(-5, 5),
             isCompleted = false,
             updatedAtEpochMs = now,
         )
@@ -422,22 +413,17 @@ class BeatWeaveRepository(
 
     suspend fun syncWorkspaceToCloud(): Result<Int> {
         val settings = preferences.getSnapshot()
-        val (novels, beats, chars, edges, sprints) = withContext(Dispatchers.IO) {
-            listOf(
-                dao.getAllNovels().map(NovelEntity::toDomain),
-                dao.getAllBeats().map(BeatCardEntity::toDomain),
-                dao.getAllCharacters().map(CharacterNodeEntity::toDomain),
-                dao.getAllEdges().map(CharacterEdgeEntity::toDomain),
-                dao.getAllSprints().map(WordSprintEntity::toDomain),
-            )
-        }
-        @Suppress("UNCHECKED_CAST")
+        val novels = withContext(Dispatchers.IO) { dao.getAllNovels().map(NovelEntity::toDomain) }
+        val beats = withContext(Dispatchers.IO) { dao.getAllBeats().map(BeatCardEntity::toDomain) }
+        val chars = withContext(Dispatchers.IO) { dao.getAllCharacters().map(CharacterNodeEntity::toDomain) }
+        val edges = withContext(Dispatchers.IO) { dao.getAllEdges().map(CharacterEdgeEntity::toDomain) }
+        val sprints = withContext(Dispatchers.IO) { dao.getAllSprints().map(WordSprintEntity::toDomain) }
         return cloudSync.pushWorkspaceSnapshot(
-            novels = novels as List<NovelProject>,
-            beats = beats as List<BeatCard>,
-            characters = chars as List<CharacterNode>,
-            edges = edges as List<CharacterEdge>,
-            sprints = sprints as List<WordSprintSession>,
+            novels = novels,
+            beats = beats,
+            characters = chars,
+            edges = edges,
+            sprints = sprints,
             useDynamicColor = settings.useDynamicColor,
         )
     }
